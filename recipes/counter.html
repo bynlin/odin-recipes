@@ -7,17 +7,20 @@
     <title>Passenger Counter</title>
     <meta name="description" content="Making a passenger counter using JavaScript">
 
-    <link rel="stylesheet" href="../styles.css">
-
+    <!-- Preconnects first so the connections start early -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css">
     <link
-        href="https://fonts.googleapis.com/css2?family=Gasoek+One&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,100..900&family=Gasoek+One&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
         rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
 
-    <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css" />
+    <!-- Scripts (deferred, order preserved) -->
     <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
-
     <script src="../script.js" defer></script>
 </head>
 
@@ -43,9 +46,16 @@
                 <h1 id="counter-number">0</h1>
                 <button id="increment-btn" onclick="increment()">Increment</button>
                 <button id="save-btn" onclick="save()">Save</button>
-
             </div>
 
+        </div>
+
+        <div class="profile-wrapper">
+
+            <div class="counter-profile">
+                <button id="profile-greeting">Hello Dylan!</button>
+                <p class="profile-msg">Pleased to see you again.</p>
+            </div>
         </div>
 
     </main>

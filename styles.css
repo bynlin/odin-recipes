@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,100..900&display=swap");
-
 /* ==========================================
    1. GLOBAL STYLES - Variables
    ========================================== */
@@ -716,4 +714,45 @@ least have a hint at the next photo in the list. */
 #save-btn:focus-visible {
   background-color: darkolivegreen;
   cursor: pointer;
+}
+
+.counter-profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  border-radius: 1rem;
+  padding: 3rem;
+  background-color: var(--color-primary);
+  position: relative;
+  top: -1rem;
+}
+#profile-greeting {
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--color-primary);
+  background-color: var(--color-primary-light);
+  border: none;
+  box-shadow: none;
+  padding: 0.8em 3.5em;
+  border-radius: 999px;
+  height: auto;
+  width: auto;
+}
+
+.profile-msg {
+  font-weight: 600;
+  color: var(--color-secondary-lghtest);
+  padding: 0.5em;
+}
+
+#profile-greeting:hover,
+#profile-greeting:focus-visible {
+  background-color: var(--color-secondary-lghtest);
+  cursor: pointer;
+}
+
+#profile-greeting:active {
+  color: var(--color-primary);
+  background-color: var(--color-primary-light);
 }
