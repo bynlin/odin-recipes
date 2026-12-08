@@ -10,7 +10,7 @@
     <!-- Preconnects first so the connections start early -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://unpkg.com" crossorigin>
+    <link rel="preconnect" href="https://unpkg.com">
 
     <!-- Stylesheets -->
     <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css">
@@ -44,8 +44,8 @@
             <div class="counter-card">
                 <h1 class="counter-title">People entered:</h1>
                 <h1 id="counter-number">0</h1>
-                <button id="increment-btn" onclick="increment()">Increment</button>
-                <button id="save-btn" onclick="save()">Save</button>
+                <button id="increment-btn">Increment</button>
+                <!-- <button id="save-btn">Save</button> -->
             </div>
 
         </div>
@@ -55,7 +55,41 @@
             <div class="counter-profile">
                 <button id="profile-greeting">Hello Dylan!</button>
                 <p class="profile-msg">Pleased to see you again.</p>
+
             </div>
+
+        </div>
+
+        <div class="profile-wrapper">
+
+            <div class="counter-profile">
+                <div class="msg">In MDN's effort to explain the bad practice of inline JavaScript
+                    handlers, it suggests the alternative good practice of using addEventListeners instead.
+                    The code it gave, as an example, to illustrate this, uses the method of
+                    calling all buttons on the page to perform the same function. And that just sent me down another
+                    rabbit hole.
+                </div>
+                <button class="like-button">I like this!</button>
+                <div class="like-counter">0</div>
+            </div>
+
+            <div class="counter-profile">
+                <div class="msg">"Huh, why would I want all buttons on the same page to perform the same thing?"
+                    Claude suggests some real examples:
+                    <ol>
+                        <li>Online shop: every product has an “Add to cart” button. The action is the same (add to
+                            cart), but each button adds a different product.</li>
+                        <li>To-do list: every task has a “Delete” button. Same action, but each one deletes its own
+                            task.</li>
+                        <li>Social media: every post has a “Like” button. Same action, different post.</li>
+                        <li>Quiz app: every answer choice is a button. Same behavior (check the answer), but each one
+                            represents a different answer.</li>
+                    </ol>
+                </div>
+                <button class="like-button">I like this!</button>
+                <div class="like-counter">0</div>
+            </div>
+
         </div>
 
     </main>

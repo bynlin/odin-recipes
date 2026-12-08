@@ -400,12 +400,12 @@ nav.recipe-nav ul {
   flex-wrap: wrap;
   gap: 0.5rem;
 }
-.title {
+.section-label {
   font-weight: 700;
   color: var(--color-tertiary-light);
   text-align: center;
 }
-.study .title {
+.study .section-label {
   text-align: left;
 }
 .description {
@@ -461,9 +461,6 @@ nav.recipe-nav ul {
 
   .main-nav {
     flex-wrap: wrap;
-  }
-  .cards {
-    padding: 2rem;
   }
 }
 @media (max-width: 424px) {
@@ -721,7 +718,7 @@ least have a hint at the next photo in the list. */
   flex-direction: column;
   align-items: center;
   width: 100%;
-  border-radius: 1rem;
+  border-radius: 2rem;
   padding: 3rem;
   background-color: var(--color-primary);
   position: relative;
@@ -754,5 +751,44 @@ least have a hint at the next photo in the list. */
 
 #profile-greeting:active {
   color: var(--color-primary);
+  background-color: var(--color-primary-light);
+}
+
+.post {
+  padding: 2em;
+  border-radius: 1rem;
+}
+
+.msg {
+  max-width: 40em;
+  color: var(--color-primary);
+  background-color: var(--color-secondary-lghtest);
+  border-radius: 1rem;
+  padding: 2em;
+}
+
+.like-counter {
+  color: var(--color-primary-light);
+  font-weight: 700;
+}
+
+.like-button {
+  font-size: 1rem;
+  font-weight: 500;
+  border: none;
+  background-color: var(--color-secondary-lghtest);
+  border-radius: 999px;
+  padding: 0.5em 1.5em;
+  color: var(--color-primary-dark);
+  margin: 0.5rem;
+  cursor: pointer;
+}
+
+.like-button:hover,
+.like-button:focus-visible {
+  background-color: var(--color-greys-lightest);
+}
+
+.like-button:active {
   background-color: var(--color-primary-light);
 }
