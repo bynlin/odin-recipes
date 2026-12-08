@@ -1,0 +1,172 @@
+/* flexbox.css
+Flexbox lessons and adaptive photo layout
+*/
+
+/* ========================================================================
+   1. Flexbox Lessons
+   ======================================================================== */
+
+.lessons {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+  margin-bottom: 10rem;
+}
+.lessons .description {
+  text-align: left;
+}
+
+.flex-container-1,
+.searchbar,
+.subscribe {
+  resize: horizontal;
+  overflow: auto;
+}
+
+/* Lesson 1 */
+.flex-container-1 {
+  border: 4px solid var(--color-primary);
+  padding: 2rem;
+  /* Makes this a flex container and makes its children flex items*/
+  display: flex;
+}
+.flex-container-1 div {
+  background: var(--color-primary-light);
+  border: 4px solid var(--color-primary);
+  height: 100px;
+  /* 1. Make divs (items) grow and shrink equally */
+  /* 2. flex:1; is the same as below */
+  /* 3. flex: flex-grow flex-shrink flex-basis */
+  flex: 1 1 0%;
+}
+/* Makes div two 2x the size of others */
+.flex-container-1 .two {
+  flex: 2 1 0%;
+}
+
+/* Lesson 2 */
+.searchbar {
+  display: flex;
+  border: 4px solid var(--color-primary);
+  padding: 1rem;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.searchfield {
+  background-color: var(--color-primary-light);
+  border: 1px solid var(--color-primary);
+  flex: 2;
+}
+button.search {
+  flex: 1;
+}
+
+/* Lesson 3 */
+form.subscribe {
+  border: 4px solid cornflowerblue;
+  padding: 1rem;
+  background-color: aliceblue;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1em;
+}
+.subscribe input {
+  display: block;
+  width: 100%;
+  height: 2.5rem;
+  margin-top: 4px;
+}
+.name {
+  flex-grow: 1;
+  flex-basis: 170px;
+}
+.email {
+  flex-grow: 3;
+  flex-basis: 170px;
+}
+
+.submit {
+  flex-grow: 1;
+  flex-basis: 70px;
+}
+.subscribe label {
+  font-weight: 500;
+}
+
+/* ========================================================================
+   2. Adaptive Photo Layout with Flexbox
+   ======================================================================== */
+.adaptive-photo-layout-with-flexbox {
+  display: flex;
+  flex-wrap: wrap;
+}
+/* Set the size of each photo's slot */
+.adaptive-photo-layout-with-flexbox li {
+  /* a. Give every <li> the same height */
+  height: 30svh;
+  /* b. Let each <li> grow to share the row's leftover width */
+  flex-grow: 1;
+}
+.adaptive-photo-layout-with-flexbox img {
+  /* Stop the image from growing taller than its parent <li>.
+     max-height: 100% means "at most 100% of the <li>'s height. 
+     This only works because the <li> has an explicit height (30svh); 
+     without one, the percentage has nothing to refer to. */
+  max-height: 100%;
+
+  /* min-width: 100%; makes the <img> at least as wide as <li>. The <li>
+  grows because of flex-grow:1; but <img> doesn't grow on its own. Without
+  this line, each photo would stay at their natural width and leave uneven gaps
+  inside its slot. */
+  min-width: 100%;
+
+  /* object-fit controls how the picture inside an <img> or <video> is resized 
+  to fit its own box (not the <li> box). 'cover' preserves the aspect ratio, 
+  scales it to fill the <img>'s own box and clips any overflow - basically 
+  preventing the photos from getting distorted when the <img> is forced to 
+  match its slot <li>. */
+  object-fit: cover;
+
+  /* <img> is an inline element by default, so it sits on the text baseline
+  and leaves a gap beneath it (for letters like g, y, q, p) vertical-align: bottom;
+  lines the <img> up with the bottom of the <li> instead, removing that gap.  */
+  vertical-align: bottom;
+}
+/* === Viewport Optimization === */
+/* === Portrait === */
+/* When viewport is taller than it is wide, this approach limits the amount of
+photos per line thus messing up their aspect ratios. To solve this, we can make
+the viewport less tall */
+@media (max-aspect-ratio: 1/1) {
+  .adaptive-photo-layout-with-flexbox li {
+    height: 20svh;
+  }
+}
+/* === Short Screens === */
+/* To help with small devices in landscape, increasing the height of photos
+helps see them as large as possible */
+@media (max-height: 480px) {
+  .adaptive-photo-layout-with-flexbox li {
+    height: 80svh;
+  }
+}
+/* === Smaller Screens + Portrait === */
+/* Most phones aren't wide enough to allow flexbox to properly do its job
+without miniaturizing the photos, so here he opted to not try to fit multiple
+photos per line. Still it's worth setting a maximum height here so you'll at 
+least have a hint at the next photo in the list. */
+@media (max-aspect-ratio: 1/1) and (max-width: 480px) {
+  .adaptive-photo-layout-with-flexbox {
+    flex-direction: row;
+  }
+  .adaptive-photo-layout-with-flexbox li {
+    height: auto;
+    width: 100%;
+  }
+  .adaptive-photo-layout-with-flexbox img {
+    width: 100%;
+    max-height: 75svh;
+    min-width: 0;
+  }
+}

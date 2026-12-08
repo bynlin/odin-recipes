@@ -1,0 +1,38 @@
+/*recipe.css
+Individual recipe page styling*/
+
+/* ==========================================
+   1. Solo Recipe Page
+   ========================================== */
+.recipe-pg-bg {
+  /* Fixed = removes the image from the normal page flow and pins it to the
+     viewport (the browser window), so it stays put while the page scrolls. */
+  position: fixed;
+  /* Shorthand for top: 0; right: 0; bottom: 0; left: 0.
+     Pins all four edges of the image to the four edges of the viewport. */
+  inset: 0;
+  /* Make the image as wide as the viewport. Images normally use their own
+     natural size, so this has to be set explicitly. */
+  width: 100%;
+  /* Make the image as tall as the viewport. */
+  height: 100%;
+  /* Fill the box without squashing the photo. The photo keeps its shape and
+     the overflow gets cropped, like background-size: cover. */
+  object-fit: cover;
+  /* Negative z-index puts the image below the normal page content */
+  z-index: -1;
+}
+
+.recipe-nav {
+  position: sticky;
+  top: var(--header-h);
+  padding: 16px;
+  z-index: 10;
+  background-color: var(--color-primary);
+  color: var(--color-card-bg);
+}
+nav.recipe-nav ul {
+  font-weight: 600;
+  gap: 0.5rem;
+  display: flex;
+}

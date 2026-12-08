@@ -1,0 +1,65 @@
+/*sandbox.css
+Shared coding sandbox styles*/
+
+/* ==========================================
+   1. Bibliography
+   ========================================== */
+.bibliography {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ==========================================
+   2. Section Label
+   ========================================== */
+.section-label {
+  font-weight: 700;
+  color: var(--color-tertiary-light);
+  text-align: center;
+}
+.study .section-label {
+  text-align: left;
+}
+
+/* ==========================================
+   3. Description
+   ========================================== */
+.description {
+  color: var(--color-tertiary-light);
+  font-size: var(--fluid-14-16);
+  font-weight: 500;
+  text-align: center;
+}
+
+/* ==========================================
+   4. Link
+   ========================================== */
+.link {
+  font-weight: 500;
+  padding: 1em 2em;
+  border-radius: 999px;
+  transition: background-color 0.2s ease-in;
+  text-align: center;
+  /* Prevents the button from becoming multiple lines */
+  white-space: nowrap;
+}
+.bibliography .link {
+  flex: 1;
+}
+.link.blue {
+  background-color: var(--color-primary);
+  color: var(--color-primary-light);
+}
+.link.blue:hover,
+.link.blue:focus-visible {
+  background-color: var(--color-primary-dark);
+}
+.link.light {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+}
+.link.light:hover,
+.link.light:focus-visible {
+  background-color: var(--color-greys-lightest);
+}

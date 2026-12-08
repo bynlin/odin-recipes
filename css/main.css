@@ -1,0 +1,191 @@
+/* main.css
+Global variables, reset, typography, header and navigation 
+*/
+
+/* ==========================================
+   1. GLOBAL STYLES - Variables
+   ========================================== */
+:root {
+  --color-primary: cornflowerblue;
+  --color-primary-dark: rgb(85, 128, 209);
+  --color-primary-light: aliceblue;
+  --color-secondary: coral;
+  --color-secondary-dark: rgb(255, 107, 53);
+  --color-secondary-light: blanchedalmond;
+  --color-secondary-lghter: #f9f1e2;
+  --color-secondary-lghtest: #f8f2ea;
+  --color-tertiary-dark: #906d5b;
+  --color-tertiary: #a98572;
+  --color-tertiary-light: rgb(183, 170, 164);
+  --color-tertiary-lighter: rgb(251, 246, 244);
+  --color-greys-light: rgb(236, 233, 221);
+  --color-greys-lightest: #ffffff;
+
+  /* Text */
+  --color-heading: var(--color-tertiary);
+  --color-body-text: var(--color-tertiary);
+  --color-body-light: var(--color-tertiary-light);
+
+  /* Backgrounds */
+  --color-page-bg: var(--color-greys-light);
+  --color-card-bg: var(--color-secondary-lghter);
+  --color-header-bg: var(--color-secondary-light);
+  --color-highlight-bg: var(--color-greys-lightest);
+
+  /* Shape and spacing */
+  --radius: 1rem;
+  --radius-text: 0.375em;
+  --padding-text: 0.1em 0.25em;
+  --gap: 1.5rem;
+
+  /* Font Size */
+  --fluid-14-16: clamp(0.875rem, 0.8239rem + 0.2273vw, 1rem);
+
+  /* Layout */
+  --header-h: 158px;
+  /* Hero image height: one place to control it. Both the image height
+     and the sticky "top" read from this, so they stay in sync.
+     Overridden for mobile in the media query. */
+  --hero-h: 120svh;
+}
+
+/* ==========================================
+   2. GLOBAL STYLES - Resets
+   ========================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  background-color: var(--color-page-bg);
+  color: var(--color-secondary);
+  font-size: var(--fluid-14-16);
+  line-height: 1.5;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin: 0;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+ol {
+  list-style: decimal;
+  margin: 0;
+  padding-left: 1.25rem;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+
+input,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  border: 1px solid var(--color-secondary);
+  padding: 0.5em;
+}
+
+/* ==========================================
+   3. GLOBAL STYLES - Header with Main Nav
+   ========================================== */
+header {
+  text-align: center;
+  padding: 0.25rem 0.75rem 0.75rem 0.75rem;
+  background-color: var(--color-header-bg);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.site-title,
+header h1 a {
+  font-family: "Gasoek One", Georgia, "Times New Roman", Times, serif;
+  font-size: 3.8rem;
+  color: var(--color-primary);
+  font-weight: normal;
+}
+.main-nav {
+  display: flex;
+  justify-content: center;
+  font-weight: bold;
+  text-align: center;
+}
+.main-nav li {
+  font-size: var(--fluid-14-16);
+  margin: 1em 0.125em;
+}
+.main-nav a {
+  transition: background-color 0.2s ease-in;
+  padding: 0.5em 1em;
+}
+.main-nav a:hover,
+.main-nav a:focus-visible,
+.main-nav a[aria-current="page"] {
+  background-color: var(--color-highlight-bg);
+  border-radius: 8px;
+}
+button {
+  height: 2.5rem;
+  color: coral;
+  font-weight: 500;
+}
+
+/* ==========================================
+   4. Shared Page Intro
+   ========================================== */
+.intro {
+  display: flex;
+  flex-direction: column;
+  padding: 2.5rem;
+  gap: 1rem;
+  align-items: center;
+}
+
+/* ==========================================
+   5. Responsive Header
+   ========================================== */
+@media (max-width: 768px) {
+  :root {
+    --header-h: 109px; /* 425px to 768px */
+  }
+
+  header h1 a,
+  .site-title {
+    font-size: 2.6rem;
+  }
+
+  .main-nav {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 424px) {
+  :root {
+    --header-h: 144px; /* 424px and below */
+  }
+}
+
+/* ==========================================
+   6. Reduced Motion Preference
+   ========================================== */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
