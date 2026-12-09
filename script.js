@@ -5,7 +5,7 @@ const lenis = new Lenis({
   duration: 1.2,
   easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
   smoothWheel: true,
-  anchors: true, // Lenis handles clicks on #links, so the card slides instead of snapping
+  //  anchors: true, // Lenis handles clicks on #links, so the card slides instead of snapping
 });
 
 function raf(time) {
@@ -14,6 +14,28 @@ function raf(time) {
 }
 
 requestAnimationFrame(raf);
+
+// ====== Smooth Anchor Links ======
+document.addEventListener("click", (event) => {
+  const link = event.target.closest('a[href^="#"]');
+
+  if (!link) return;
+
+  const target = document.querySelector(link.getAttribute("href"));
+
+  if (!target) return;
+
+  event.preventDefault();
+
+  history.pushState(null, "", link.hash);
+  const header = document.querySelector("header");
+  const headerHeight = header ? header.getBoundingClientRect().height : 0;
+
+  lenis.scrollTo(target, {
+    duration: 1.2,
+    offset: -(headerHeight + 2 * 16),
+  });
+});
 
 // ====== Passenger Counter ======
 // document.getElementById(counter-number).innerText
@@ -36,7 +58,9 @@ function increment() {
 // Tell the button to run the increment function when it is clicked
 // (pass the function itself, without parentheses, so it isn't called right away)
 // If i write increment with parentheses, the increment function will run straight away instead
-incrementBtn.addEventListener("click", increment);
+if (incrementBtn) {
+  incrementBtn.addEventListener("click", increment);
+}
 
 // save-btn is not done yet
 
@@ -61,7 +85,9 @@ function updateName() {
   }
 }
 
-greetingBtn.addEventListener("click", updateName);
+if (greetingBtn) {
+  greetingBtn.addEventListener("click", updateName);
+}
 
 // ====== Like Button and Counter ======
 
