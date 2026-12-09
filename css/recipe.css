@@ -22,17 +22,74 @@ Individual recipe page styling*/
   /* Negative z-index puts the image below the normal page content */
   z-index: -1;
 }
+.recipe-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+  width: min(92%, 600px);
+  margin: clamp(1.5rem, 4vw, 3rem) auto;
+  padding: clamp(1.5rem, 5vw, 3rem);
+  background-color: var(--color-card-bg);
+  border-radius: var(--radius);
+  scroll-margin-top: calc(var(--header-h) + 60px);
+}
+
+.recipe-intro h1 {
+  line-height: 1.15;
+}
+
+.recipe-intro .recipe-intro-img {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  margin-top: 0.5rem;
+  border-radius: calc(var(--radius) * 0.5);
+}
 
 .recipe-nav {
   position: sticky;
   top: var(--header-h);
-  padding: 16px;
+  width: 100%;
+  padding: 1rem;
   z-index: 10;
   background-color: var(--color-primary);
   color: var(--color-card-bg);
 }
+
 nav.recipe-nav ul {
-  font-weight: 600;
-  gap: 0.5rem;
   display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  font-weight: 600;
+  gap: 0.5rem 1.25rem;
+}
+
+.recipe-content {
+  background-color: var(--color-header-bg);
+  width: 100%;
+}
+
+.recipe-ingredients,
+.recipe-steps {
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+  width: 100%;
+  max-width: 600px;
+  padding: clamp(1.75rem, 5vw, 3rem) clamp(1.25rem, 5vw, 3rem);
+  gap: 1rem;
+  scroll-margin-top: calc(var(--header-h) + 56px);
+}
+
+/* Re-enables bullets removed by main.css reset */
+.recipe-ingredients ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+
+.recipe-ingredients li,
+.recipe-steps li {
+  margin-bottom: 0.5rem;
 }
