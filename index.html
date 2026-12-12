@@ -1,154 +1,128 @@
-<!doctype html>
-<html lang="en">
-
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Terrible aga-aga recipes from ma.">
-  <title>[ Food ] Odin Recipes</title>
-
-  <!-- Preconnects first so the connections start early -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://unpkg.com">
-
-  <!-- Stylesheets -->
-  <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css">
-  <link
-    href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,100..900&family=Gasoek+One&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="css/main.css">
-  <link rel="stylesheet" href="css/cards.css">
-
-  <!-- Scripts (deferred, order preserved) -->
-  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
-  <script src="script.js" defer></script>
-</head>
-
-<body>
-
-  <header>
-    <h1><a href="index.html">Odin Recipes</a></h1>
-    <nav>
-      <ul class="main-nav">
-        <li><a href="index.html" aria-current="page">Food</a></li>
-        <li><a href="code.html">Code</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <main>
-    <!-- Image and cards sharing the same parent (<main>), is what lets the sticky image stay 
-      stuck for as long as the cards are on the page. -->
-    <img src="recipes/assets/bg-food.jpg" alt="" class="bg-img" width="2000" height="2466">
+---
+layout: default
+title: "[ Food ] Odin Recipes"
+---
+<main>
+    <!--
+        Image and cards sharing the same parent (<main>), is what lets the sticky image stay
+        stuck for as long as the cards are on the page.
+    -->
+    <img src="{{ '/recipes/assets/bg-food.jpg' | relative_url }}" alt="" class="bg-img" width="2000" height="2466">
 
     <section class="cards-food">
+        <a href="{{ '/recipes/lasagna.html' | relative_url }}" class="card">
+            <!-- 1. Overline -->
+            <p class="overline">Found</p>
 
-      <a href="recipes/lasagna.html" class="card">
+            <!-- 2. Image -->
+            <div class="recipe-image">
+                <img
+                    src="{{ '/recipes/assets/lasagna.jpg' | relative_url }}"
+                    alt="Crusty baked lasagna with a piece cut out, surrounded by basil leaves and cherry tomatoes"
+                    width="800"
+                    height="640"
+                >
+            </div>
 
-        <!-- 1. Overline -->
-        <p class="overline">Found</p>
+            <!-- 3. Section-Label -->
+            <h2>Lasagna</h2>
 
-        <!-- 2. Image -->
-        <div class="recipe-image">
-          <img src="recipes/assets/lasagna.jpg"
-            alt="Crusty baked lasagna with a piece cut out, surrounded by basil leaves and cherry tomatoes" width="800"
-            height="640">
-        </div>
+            <!-- 4. Info -->
+            <p>Craving the ultimate comfort? Bake this bubbling, ultra-cheesy lasagna tonight!</p>
 
-        <!-- 3. Section-Label -->
-        <h2>Lasagna</h2>
+            <!-- 5. Date (optional) -->
+        </a>
 
-        <!-- 4. Info -->
-        <p>Craving the ultimate comfort? Bake this bubbling, ultra-cheesy lasagna tonight!</p>
+        <a href="{{ '/recipes/potato-salad.html' | relative_url }}" class="card">
+            <p class="overline">Found</p>
+            <div class="recipe-image">
+                <img
+                    src="{{ '/recipes/assets/potato-salad.jpg' | relative_url }}"
+                    alt="potato salad loaded with diced avocados and tomatoes mixed with feta cheese and topped with ricotta cheese"
+                    width="800"
+                    height="1200"
+                >
+            </div>
+            <h2>Potato Salad</h2>
+            <p>Dreaming of a cool, creamy classic? Toss this rich, tangy potato salad today!</p>
+        </a>
 
-        <!-- 5. Date (optional) -->
+        <article id="bak-kut-teh" class="card is-focused">
+            <p class="overline">Aga-Aga</p>
+            <div class="recipe-image">
+                <img
+                    src="{{ '/recipes/assets/bak-kut-teh.jpg' | relative_url }}"
+                    alt="A bowl of clear Asian soup with pork pieces, white shimeji mushrooms, and ginger on a wooden table."
+                    width="800"
+                    height="1100"
+                    loading="lazy"
+                >
+            </div>
+            <h2><a href="#bak-kut-teh">Bak Kut Teh</a></h2>
+            <ol>
+                <li>Rub salt all over bak kut then rinse the salt off</li>
+                <li>Put bak kut into a pot of water. Bring to a boil. Let it boil for 2 to 3 mins. Drain and 'wash' ribs.</li>
+                <li>Put a lot of washed, unpeeled garlic cloves together with soup packet in pot of water, bring these to a boil</li>
+                <li>Add around a teaspoonful of dark soy sauce</li>
+                <li>Add clean ribs into boiling soup</li>
+                <li>Turn fire down to medium low for 30 mins, to 45 mins, to 1 hour</li>
+            </ol>
+        </article>
 
-      </a>
+        <article id="chicken-rice" class="card is-focused">
+            <p class="overline">Aga-Aga</p>
+            <div class="recipe-image">
+                <img
+                    src="{{ '/recipes/assets/chicken-rice.jpg' | relative_url }}"
+                    alt="Hainanese chicken rice served with sliced cucumber and dipping sauce."
+                    width="1000"
+                    height="667"
+                    loading="lazy"
+                >
+            </div>
+            <h2><a href="#chicken-rice">Chicken Rice</a></h2>
+            <ol>
+                <li>Rub salt all over the chicken, leave it for 5-10 mins, rinse off the salt</li>
+                <li>Put lots of ginger and pandan leaves in water and bring to a boil</li>
+                <li>Put chicken, stuffed with ginger and pandan leaves, into boiling water, cover for 30 mins, medium to medium high heat</li>
+                <li>Use chopstick to poke chicken, if it slides through thoroughly, then switch fire off and cover for 10 mins.</li>
+                <li>If not, cover and continue boiling for 10 mins more.</li>
+                <li>Wash rice then mix in minced ginger, garlic and pandan leaf.</li>
+                <li>After 10 mins of keeping cooked chicken in covered pot with no fire, take out chicken and rub it with sesame oil</li>
+                <li>Taste and season soup to use it to cook rice.</li>
+                <li>Add cabbage, fishballs into soup and cook it, then done.</li>
+            </ol>
+        </article>
 
-      <a href="recipes/potato-salad.html" class="card">
-        <p class="overline">Found</p>
-        <div class="recipe-image">
-          <img src="recipes/assets/potato-salad.jpg"
-            alt="potato salad loaded with diced avocados and tomatoes mixed with feta cheese and topped with ricotta cheese"
-            width="800" height="1200">
-        </div>
-        <h2>Potato Salad</h2>
-        <p>Dreaming of a cool, creamy classic? Toss this rich, tangy potato salad today!</p>
-      </a>
-
-      <article id="bak-kut-teh" class="card is-focused">
-        <p class="overline">Aga-Aga</p>
-        <div class="recipe-image">
-          <img src="recipes/assets/bak-kut-teh.jpg"
-            alt="A bowl of clear Asian soup with pork pieces, white shimeji mushrooms, and ginger on a wooden table."
-            width="800" height="1100" loading="lazy">
-        </div>
-        <h2><a href="#bak-kut-teh">Bak Kut Teh</a></h2>
-        <ol>
-          <li>Rub salt all over bak kut then rinse the salt off</li>
-          <li>Put bak kut into a pot of water. Bring to a boil.
-            Let it boil for 2 to 3 mins. Drain and 'wash' ribs.</li>
-          <li>Put a lot of washed, unpeeled garlic cloves together
-            with soup packet in pot of water, bring these to a
-            boil</li>
-          <li>Add around a teaspoonful of dark soy sauce</li>
-          <li>Add clean ribs into boiling soup</li>
-          <li>Turn fire down to medium low for 30 mins, to 45 mins, to 1 hour</li>
-        </ol>
-      </article>
-
-      <article id="chicken-rice" class="card is-focused">
-        <p class="overline">Aga-Aga</p>
-        <div class="recipe-image">
-          <img src="recipes/assets/chicken-rice.jpg"
-            alt="Hainanese chicken rice served with sliced cucumber and dipping sauce." width="1000" height="667"
-            loading="lazy">
-        </div>
-        <h2><a href="#chicken-rice">Chicken Rice</a></h2>
-        <ol>
-          <li>Rub salt all over the chicken, leave it for 5-10 mins, rinse off the salt</li>
-          <li>Put lots of ginger and pandan leaves in water and bring to a boil</li>
-          <li>Put chicken, stuffed with ginger and pandan leaves, into boiling water, cover for 30 mins, medium to
-            medium high heat</li>
-          <li>Use chopstick to poke chicken, if it slides through thoroughly, then switch fire off and cover for 10
-            mins.</li>
-          <li>If not, cover and continue boiling for 10 mins more.</li>
-          <li>Wash rice then mix in minced ginger, garlic and pandan leaf.</li>
-          <li>After 10 mins of keeping cooked chicken in covered pot with no fire, take out chicken and rub it with
-            sesame oil</li>
-          <li>Taste and season soup to use it to cook rice.</li>
-          <li>Add cabbage, fishballs into soup and cook it, then done.</li>
-        </ol>
-      </article>
-
-      <article id="oatmeal-banana-bread" class="card is-focused">
-        <p class="overline">Found</p>
-        <div class="recipe-image">
-          <img src="recipes/assets/oatmeal-banana-bread.jpg" alt="Sliced chocolate chip oatmeal banana bread served on parchment paper over a white board and green napkin.
-" width="1200" height="1600" loading="lazy">
-        </div>
-        <h2><a href="#oatmeal-banana-bread">Oatmeal Banana Bread</a></h2>
-        <ul>
-          <li>3 large ripe bananas</li>
-          <li>2 eggs</li>
-          <li>2 cups rolled oats</li>
-        </ul>
-        <ol>
-          <li>Prep: Preheat your oven to 175°C–180°C and grease or line a loaf pan with parchment paper.</li>
-          <li>Mash: Mash the ripe bananas in a bowl until smooth.</li>
-          <li>Mix: Stir in the rolled oats and milk (or eggs) until well combined. Let the mixture rest for about 10
-            minutes so the oats absorb liquid.</li>
-          <li>Bake: Pour the batter into the pan and bake for 30–40 minutes (up to 45 minutes if using eggs) until
-            golden on top and a toothpick comes out mostly clean.</li>
-          <li>Cool: Let it cool in the pan for 10–15 minutes before slicing so it holds together cleanly.</li>
-        </ol>
-      </article>
-
+        <article id="oatmeal-banana-bread" class="card is-focused">
+            <p class="overline">Found</p>
+            <div class="recipe-image">
+                <img
+                    src="{{ '/recipes/assets/oatmeal-banana-bread.jpg' | relative_url }}"
+                    alt="Sliced chocolate chip oatmeal banana bread served on parchment paper over a white board and green napkin."
+                    width="1200"
+                    height="1600"
+                    loading="lazy"
+                >
+            </div>
+            <h2><a href="#oatmeal-banana-bread">Oatmeal Banana Bread</a></h2>
+            <ul>
+                <li>3 large ripe bananas</li>
+                <li>2 eggs</li>
+                <li>2 cups rolled oats</li>
+            </ul>
+            <ol>
+                <li>Prep: Preheat your oven to 175°C–180°C and grease or line a loaf pan with parchment paper.</li>
+                <li>Mash: Mash the ripe bananas in a bowl until smooth.</li>
+                <li>
+                    Mix: Stir in the rolled oats and milk (or eggs) until well combined. Let the mixture rest for about 10 minutes so the oats absorb liquid.
+                </li>
+                <li>
+                    Bake: Pour the batter into the pan and bake for 30–40 minutes (up to 45 minutes if using eggs) until golden on top and a toothpick comes out
+                    mostly clean.
+                </li>
+                <li>Cool: Let it cool in the pan for 10–15 minutes before slicing so it holds together cleanly.</li>
+            </ol>
+        </article>
     </section>
-
-  </main>
-
-</body>
-
-</html>
+</main>

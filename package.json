@@ -1,0 +1,25 @@
+{
+  "name": "odin-recipes",
+  "version": "1.0.0",
+  "description": "Odin Recipes",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bynlin/odin-recipes.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/bynlin/odin-recipes/issues"
+  },
+  "homepage": "https://github.com/bynlin/odin-recipes#readme",
+  "devDependencies": {
+    "@shopify/prettier-plugin-liquid": "^1.11.8",
+    "prettier": "^3.10.2"
+  }
+}

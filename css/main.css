@@ -189,3 +189,29 @@ button {
     transition: none !important;
   }
 }
+
+/* ==========================================
+   7. Footer
+   ========================================== */
+
+footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: var(--color-primary);
+  width: 100%;
+  position: relative;
+  z-index: 10;
+  padding: 10rem 6rem;
+  color: var(--color-secondary-light);
+  gap: 0.5rem;
+}
+
+footer p {
+  font-weight: 500;
+  max-width: 48ch;
+  text-align: center;
+}
+footer a {
+  text-decoration: underline;
+}

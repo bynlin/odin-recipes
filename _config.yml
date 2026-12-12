@@ -1,0 +1,32 @@
+title: "Odin Recipes"
+description: "Terrible aga-aga recipes from ma."
+
+url: "https://bynlin.github.io"
+baseurl: "/odin-recipes"
+
+markdown: kramdown
+
+collections:
+  recipes:
+    output: true
+  sandboxes:
+    output: true
+  food-cards:
+    output: false
+  code-cards:
+    output: false
+  code-expanded-content-cards:
+    output: false
+
+defaults:
+  - scope:
+      path: ""
+      type: recipes
+    values:
+      layout: recipe
+
+  - scope:
+      path: ""
+      type: sandboxes
+    values:
+      layout: sandbox
