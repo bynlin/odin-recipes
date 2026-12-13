@@ -1,61 +1,82 @@
 <!doctype html>
 <html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="description" content="{{ site.description }}">
+        <title>{{ page.title | default: site.title }}</title>
 
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="{{ site.description }}">
-    <title>{{ page.title | default: site.title }}</title>
+        <!-- Preconnects first so the connections start early -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="preconnect" href="https://unpkg.com">
 
-    <!-- Preconnects first so the connections start early -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://unpkg.com">
+        <!-- Stylesheets -->
+        <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css">
+        <link
+            href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,100..900&family=Gasoek+One&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+            rel="stylesheet"
+        >
+        <link rel="stylesheet" href="{{ '/css/main.css' | relative_url }}">
+        <link rel="stylesheet" href="{{ '/css/cards.css' | relative_url }}">
+        {% if page.layout == 'recipe' %}
+            <link rel="stylesheet" href="{{ '/css/recipe.css' | relative_url }}">
+        {% endif %}
 
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.18/dist/lenis.css">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,100..900&family=Gasoek+One&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="{{ '/css/main.css' | relative_url }}">
-    <link rel="stylesheet" href="{{ '/css/cards.css' | relative_url }}">
+        <!-- Scripts (deferred, order preserved) -->
+        <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+        <script src="{{ '/script.js' | relative_url }}" defer></script>
+    </head>
 
-    <!-- Scripts (deferred, order preserved) -->
-    <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
-    <script src="{{ '/script.js' | relative_url }}" defer></script>
-</head>
+    <body>
+        <header>
+            <h1>
+                <a href="{{ '/' | relative_url }}">{{ site.title }}</a>
+            </h1>
+            <nav>
+                <ul class="main-nav">
+                    <li>
+                        <a
+                            href="{{ '/' | relative_url }}"
+                            {% if page.url == '/' %}
+                                aria-current="page"
+                            {% endif %}
+                            >Food</a
+                        >
+                    </li>
+                    <li>
+                        <a
+                            href="{{ '/code.html' | relative_url }}"
+                            {% if page.url == '/code.html' %}
+                                aria-current="page"
+                            {% endif %}
+                            >Code</a
+                        >
+                    </li>
+                </ul>
+            </nav>
+        </header>
 
-<body>
-    <header>
-        <h1>
-            <a href="{{ '/' | relative_url }}">{{ site.title }}</a>
-        </h1>
-        <nav>
-            <ul class="main-nav">
-                <li>
-                    <a href="{{ '/' | relative_url }}" {% if page.url=='/' %} aria-current="page" {% endif %}>Food</a>
-                </li>
-                <li>
-                    <a href="{{ '/code.html' | relative_url }}" {% if page.url=='/code.html' %} aria-current="page" {%
-                        endif %}>Code</a>
-                </li>
-            </ul>
-        </nav>
-    </header>
+        {{ content }}
 
-    {{ content }}
-
-    <footer>
-        <p>
-            First created as an HTML assignment for <a href="https://www.theodinproject.com/lessons/foundations-recipes"
-                target="_blank" rel="noreferrer noopener">The Odin Project</a>, Odin Recipes is now
-            where I quickly collect <a href="{{ '/' | relative_url }}">Food Recipes</a> and
-            sandbox <a href="{{ '/code.html' | relative_url }}">Code Recipes</a>. I'm
-            currently migrating this hand-written static codebase to <a href="https://jekyllrb.com/" target="_blank"
-                rel="noreferrer noopener">Jekyll</a>.
-        </p>
-        <p>28 Sep – 12 Dec 2026</p>
-    </footer>
-</body>
-
+        <footer>
+            <p>
+                First created as an HTML assignment for
+                <a
+                    href="https://www.theodinproject.com/lessons/foundations-recipes"
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    >The Odin Project</a
+                >, Odin Recipes is now where I quickly collect <a href="{{ '/' | relative_url }}">Food Recipes</a> and sandbox
+                <a href="{{ '/code.html' | relative_url }}">Code Recipes</a>. I'm currently migrating this hand-written static codebase to
+                <a
+                    href="https://jekyllrb.com/"
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    >Jekyll</a
+                >.
+            </p>
+            <p>28 Sep – 12 Dec 2026</p>
+        </footer>
+    </body>
 </html>

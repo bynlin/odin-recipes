@@ -1,0 +1,42 @@
+---
+layout: default
+---
+<main>
+    <img src="{{ '/recipes/assets/bg-recipe.jpg' | relative_url }}" alt="" class="recipe-pg-bg">
+
+    <section class="recipe-intro" id="recipe-intro">
+        <h1>{{ page.title }}</h1>
+
+        <p>{{ page.description }}</p>
+
+        <img
+            class="recipe-intro-img"
+            src="{{ page.image | relative_url }}"
+            alt="{{ page.image_alt }}"
+            width="{{ page.image_width }}"
+            height="{{ page.image_height }}"
+        >
+    </section>
+
+    <nav class="recipe-nav" aria-label="Recipe Navigation">
+        <ul>
+            <li>
+                <a href="#recipe-intro">{{ page.title }}</a>
+            </li>
+            <li><a href="#recipe-ingredients">Ingredients</a></li>
+            <li><a href="#recipe-steps">Steps</a></li>
+        </ul>
+    </nav>
+
+    <div class="recipe-content">
+        <section class="recipe-ingredients" id="recipe-ingredients">
+            <h2>Ingredients</h2>
+            {{ page.ingredients | markdownify }}
+        </section>
+
+        <section class="recipe-steps" id="recipe-steps">
+            <h2>Steps</h2>
+            {{ page.steps | markdownify }}
+        </section>
+    </div>
+</main>
