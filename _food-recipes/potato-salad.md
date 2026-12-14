@@ -1,7 +1,7 @@
 ---
 title: Potato Salad
 description: This dump-and-mix potato salad is inspired by Japanese potato salad, with everything added and mixed right in one bowl. Tender potatoes, jammy eggs, ham, cucumber, and shallot come together in a creamy Kewpie mayonnaise dressing for an easy, satisfying side dish.
-image: /recipes/assets/potato-salad.jpg
+image: /assets/potato-salad.jpg
 image_alt: A plate of potato salad topped with avocado slices, cherry tomatoes and ricotta cheese
 image_width: 800
 image_height: 1200

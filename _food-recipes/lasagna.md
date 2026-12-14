@@ -1,7 +1,7 @@
 ---
 title: Lasagna
 description: This lasagna recipe takes a little work, but it is so satisfying and filling that it's worth it.
-image: /recipes/assets/lasagna.jpg
+image: /assets/lasagna.jpg
 image_alt: Lasagna
 image_width: 800
 image_height: 640

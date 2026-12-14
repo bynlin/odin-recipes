@@ -19,8 +19,13 @@
         >
         <link rel="stylesheet" href="{{ '/css/main.css' | relative_url }}">
         <link rel="stylesheet" href="{{ '/css/cards.css' | relative_url }}">
-        {% if page.layout == 'recipe' %}
-            <link rel="stylesheet" href="{{ '/css/recipe.css' | relative_url }}">
+        {% if page.layout == 'food-recipe' %}
+            <link rel="stylesheet" href="{{ '/css/food-recipe.css' | relative_url }}">
+        {% elsif page.layout == 'code-recipe' %}
+            <link rel="stylesheet" href="{{ '/css/code-recipe.css' | relative_url }}">
+        {% endif %}
+        {% if page.extra_css %}
+            <link rel="stylesheet" href="{{ page.extra_css | relative_url }}">
         {% endif %}
 
         <!-- Scripts (deferred, order preserved) -->
