@@ -10,25 +10,25 @@ title: "[ Code ] Odin Recipes"
     <img src="{{ '/assets/bg-code.jpg' | relative_url }}" alt="" class="bg-img" width="2000" height="1243">
 
     <section class="cards-code">
-        {% assign counter = site['code-recipes'] | where: 'name', 'counter.html' | first %}
+        {% assign counter = site['code-recipes'] | where: 'relative_path', '_code-recipes/counter.html' | first %}
         {% include code-recipe-card.html code_recipe=counter %}
 
-        {% assign landing_page = site['code-expanded-cards'] | where: 'name', 'landing-page.md' | first %}
+        {% assign landing_page = site['code-expanded-cards'] | where: 'relative_path', '_code-expanded-cards/landing-page.md' | first %}
         {% include code-expanded-card.html code_card=landing_page %}
 
-        {% assign min_height = site['code-cards'] | where: 'name', 'min-height-100svh.md' | first %}
+        {% assign min_height = site['code-cards'] | where: 'relative_path', '_code-cards/min-height-100svh.md' | first %}
         {% include code-card.html code_card=min_height %}
 
-        {% assign flexbox_2 = site['code-recipes'] | where: 'name', 'flexbox-2.html' | first %}
+        {% assign flexbox_2 = site['code-recipes'] | where: 'relative_path', '_code-recipes/flexbox-2.html' | first %}
         {% include code-recipe-card.html code_recipe=flexbox_2 %}
 
-        {% assign flexbox_1 = site['code-recipes'] | where: 'name', 'flexbox-1.html' | first %}
+        {% assign flexbox_1 = site['code-recipes'] | where: 'relative_path', '_code-recipes/flexbox-1.html' | first %}
         {% include code-recipe-card.html code_recipe=flexbox_1 %}
 
-        {% assign clamps = site['code-cards'] | where: 'name', 'how-to-use-clamps.md' | first %}
+        {% assign clamps = site['code-cards'] | where: 'relative_path', '_code-cards/how-to-use-clamps.md' | first %}
         {% include code-card.html code_card=clamps %}
 
-        {% assign quick_jot = site['code-cards'] | where: 'name', 'quick-jot.md' | first %}
+        {% assign quick_jot = site['code-cards'] | where: 'relative_path', '_code-cards/quick-jot.md' | first %}
         {% include code-card.html code_card=quick_jot %}
     </section>
 </main>
