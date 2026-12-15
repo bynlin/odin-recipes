@@ -1,0 +1,30 @@
+<article id="{{ include.code_card.title | slugify }}" class="card is-focused">
+    <p class="overline">{{ include.code_card.overline }}</p>
+
+    {% if include.code_card.image %}
+        <div class="recipe-image">
+            <img
+                src="{{ include.code_card.image | relative_url }}"
+                alt="{{ include.code_card.image_alt }}"
+                width="{{ include.code_card.image_width }}"
+                height="{{ include.code_card.image_height }}"
+                loading="lazy"
+            >
+        </div>
+    {% endif %}
+
+    <h2>
+        <a href="#{{ include.code_card.title | slugify }}">{{ include.code_card.title }}</a>
+    </h2>
+
+    {% if include.code_card.description %}
+        <p>{{ include.code_card.description }}</p>
+    {% endif %}
+
+    {{ include.code_card.content | markdownify }}
+
+    {% if include.code_card.date_label %}
+        <hr>
+        <p class="text-muted">{{ include.code_card.date_label }}</p>
+    {% endif %}
+</article>

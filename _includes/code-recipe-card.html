@@ -1,0 +1,26 @@
+<a href="{{ include.code_recipe.url | relative_url }}" class="card">
+    <p class="overline">{{ include.code_recipe.overline }}</p>
+
+    {% if include.code_recipe.image %}
+        <div class="recipe-image">
+            <img
+                src="{{ include.code_recipe.image | relative_url }}"
+                alt="{{ include.code_recipe.image_alt }}"
+                width="{{ include.code_recipe.image_width }}"
+                height="{{ include.code_recipe.image_height }}"
+                loading="lazy"
+            >
+        </div>
+    {% endif %}
+
+    <h2>{{ include.code_recipe.title }}</h2>
+
+    {% if include.code_recipe.description %}
+        <p>{{ include.code_recipe.description }}</p>
+    {% endif %}
+
+    {% if include.code_recipe.date_label %}
+        <hr>
+        <p class="text-muted">{{ include.code_recipe.date_label }}</p>
+    {% endif %}
+</a>
