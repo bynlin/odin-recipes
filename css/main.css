@@ -102,6 +102,20 @@ textarea {
     padding: 0.5em;
 }
 
+button {
+    height: 2.5rem;
+    color: coral;
+    font-weight: 500;
+}
+
+summary {
+    cursor: pointer;
+}
+
+summary h3 {
+    display: inline;
+}
+
 /* ==========================================
    3. GLOBAL STYLES - Header with Main Nav
    ========================================== */
@@ -140,11 +154,6 @@ header h1 a {
     background-color: var(--color-highlight-bg);
     border-radius: 8px;
 }
-button {
-    height: 2.5rem;
-    color: coral;
-    font-weight: 500;
-}
 
 /* ==========================================
    4. Shared Page Intro
@@ -182,8 +191,9 @@ button {
 }
 
 /* ==========================================
-   6. Reduced Motion Preference
+   6. Animations and Smooth Scrolling
    ========================================== */
+/* Reduced Motion Preference */
 @media (prefers-reduced-motion: reduce) {
     * {
         transition: none !important;
