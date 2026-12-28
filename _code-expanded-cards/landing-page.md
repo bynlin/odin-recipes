@@ -8,14 +8,10 @@ date_label: "30 October 2026"
 <div class="ext-links">
     <a
         href="https://bynlin.github.io/odin-landing-page"
-        target="_blank"
-        rel="noopener noreferrer"
         class="btn light"
     >View</a>
     <a
         href="https://github.com/bynlin/odin-landing-page"
-        target="_blank"
-        rel="noopener noreferrer"
         class="txt-link"
     >Github Repo</a>
 </div>
