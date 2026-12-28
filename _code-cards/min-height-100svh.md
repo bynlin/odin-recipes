@@ -1,5 +1,5 @@
 ---
-overline: "Notes"
+
 title: "min-height: 100svh;"
 date_label: "28 October 2026"
 ---

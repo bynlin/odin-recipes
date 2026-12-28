@@ -1,5 +1,5 @@
 ---
-overline: "Notes"
+
 title: "How to use clamps"
 date_label: "Don't forget to find out about this!"
 ---

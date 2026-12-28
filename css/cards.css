@@ -84,6 +84,9 @@ Listing-page layouts, sticky background and cards
         background-color 0.2s ease-in;
 }
 
+.card-description {
+    text-align: center;
+}
 .overline {
     font-size: 0.75rem;
     font-weight: 800;
@@ -264,31 +267,33 @@ Listing-page layouts, sticky background and cards
 }
 
 /* ==========================================
-   4. Card is-focused
+   4. Card is-focused (Removed since I found out this is bad for accessibility)
    ========================================== */
-.is-focused {
-    background-color: var(--color-secondary-lghtest);
-    /* where the card's top edge must land when scrolled to */
-    scroll-margin-top: calc(var(--header-h) + 2rem);
-    position: relative; /* Make entire card clickable 1: This traps the overlay inside the card */
-}
-.is-focused h2 a::after {
-    /* generates a blank visual element out of thin air right after the link text*/
-    content: "";
-    /*removes this blank element from the normal text flow so it can be stretched.*/
-    position: absolute;
-    /*  Make entire card clickable 2: makes the invisible overlay fill the card, 
+/* .is-focused {
+    background-color: var(--color-secondary-lghtest); */
+/* ---comment: where the card's top edge must land when scrolled to */
+/* scroll-margin-top: calc(var(--header-h) + 2rem);
+    position: relative;  */
+/* ---comment: Make entire card clickable 1: This traps the overlay inside the card 
+} */
+/* .is-focused h2 a::after { */
+/* ---comment: generates a blank visual element out of thin air right after the link text*/
+/* content: ""; */
+/* ---comment: removes this blank element from the normal text flow so it can be stretched.*/
+/* position: absolute; */
+/* ---comment: Make entire card clickable 2: makes the invisible overlay fill the card, 
   because the card (.full-recipe) is position: relative 
   Lenis sees a normal #link click, so script.js doesn’t change, 
   and your scroll-margin-top still applies. Keyboard users can 
   also Tab to the link, which they couldn’t with a plain 
   clickable <article>*/
-    inset: 0;
+/* inset: 0;
 }
 .is-focused:focus-within {
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;
-}
+}  */
+
 /* ==========================================
    5. Responsive Hero Image and Cards Padding
    ========================================== */

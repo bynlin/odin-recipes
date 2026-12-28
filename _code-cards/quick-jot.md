@@ -1,5 +1,5 @@
 ---
-overline: "Notes"
+
 title: "Quick Jot"
 date_label: "18 October 2026"
 ---
