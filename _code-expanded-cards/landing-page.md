@@ -1,5 +1,4 @@
 ---
-
 title: "Landing Page"
 description: "Create a responsive landing page referencing a provided image."
 date_label: "30 October 2026"

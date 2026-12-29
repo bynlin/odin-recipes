@@ -76,8 +76,8 @@ Listing-page layouts, sticky background and cards
     break-inside: avoid; /* stops a card splitting across columns */
     border-radius: var(--radius);
     background-color: var(--color-card-bg);
-    padding: 2.5rem;
-    gap: 1rem;
+    padding: 3rem 2.5rem;
+    gap: 1.5rem;
     opacity: 99%;
     transition:
         box-shadow 0.2s ease-in,
@@ -86,6 +86,7 @@ Listing-page layouts, sticky background and cards
 
 .card-description {
     text-align: center;
+    font-weight: 600;
 }
 .overline {
     font-size: 0.75rem;
@@ -209,22 +210,26 @@ Listing-page layouts, sticky background and cards
 .card:focus-within h2 {
     color: var(--color-secondary-dark);
 }
+
 .card:hover,
 .card:focus-within {
     background-color: var(--color-highlight-bg);
     opacity: 100%;
     box-shadow: 2px 2px 10px 2px rgba(255, 127, 80, 0.15);
 }
+
 .recipe-image {
     overflow: hidden;
     border-radius: var(--radius);
 }
+
 .recipe-image img {
     display: block;
     width: 100%;
     height: auto;
     transition: transform 0.2s ease-in;
 }
+
 .card:hover .recipe-image img,
 .card:focus-within .recipe-image img {
     transform: scale(1.1);
@@ -244,14 +249,15 @@ Listing-page layouts, sticky background and cards
     margin-left: 0.5em;
 } */
 
-.ext-links a::after {
+.ext-links a::after,
+a.card .overline::after {
     content: "";
     content: "" / "";
     display: inline-block;
-    width: 0.75em;
-    height: 0.75em;
+    width: 1.1em;
+    height: 1.1em;
     margin-left: 0.25em;
-    vertical-align: -0.05em;
+    vertical-align: -0.25em;
     background-color: currentColor;
     -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='7' y1='17' x2='17' y2='7'/%3E%3Cpolyline points='7 7 17 7 17 17'/%3E%3C/svg%3E")
         no-repeat center / contain;
@@ -273,18 +279,21 @@ Listing-page layouts, sticky background and cards
         color ease 0.3s;
     flex: 1;
 }
+
 .btn:hover,
 .btn:focus-visible {
     background-color: var(--color-tertiary-lighter);
     color: var(--color-secondary);
     border: 1px solid var(--color-secondary);
 }
+
 .txt-link {
     text-decoration: underline;
     text-align: center;
     padding-top: 0.25rem;
     flex: 1;
 }
+
 .txt-link:hover,
 .txt-link:focus-visible {
     color: var(--color-secondary);
@@ -332,6 +341,6 @@ Listing-page layouts, sticky background and cards
     }
     .cards-food,
     .cards-code {
-        padding: 1rem;
+        padding: 3rem;
     }
 }

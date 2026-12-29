@@ -1,5 +1,5 @@
 <a href="{{ include.code_recipe.url | relative_url }}" class="card">
-    <p class="overline"><span aria-hidden="true">📝</span> Exercise</p>
+    <p class="overline">View Exercise</p>
 
     {% if include.code_recipe.image %}
         <div class="recipe-image">
@@ -16,7 +16,7 @@
     <h2>{{ include.code_recipe.title }}</h2>
 
     {% if include.code_recipe.description %}
-        <p>{{ include.code_recipe.description }}</p>
+        <p class="card-description">{{ include.code_recipe.description }}</p>
     {% endif %}
 
     {% if include.code_recipe.date_label %}
