@@ -1,71 +1,80 @@
 /* main.css
-Global variables, reset, typography, header and navigation 
+Global variables, resets, header, and footer 
 */
 
 /* ==========================================
-   1. GLOBAL STYLES - Variables
+   1. Variables
    ========================================== */
 :root {
-    --color-primary: cornflowerblue;
-    --color-primary-dark: rgb(85, 128, 209);
-    --color-primary-light: aliceblue;
-    --color-secondary: coral;
-    --color-secondary-dark: rgb(255, 107, 53);
-    --color-secondary-light: blanchedalmond;
-    --color-secondary-lghter: #f9f1e2;
-    --color-secondary-lghtest: #f8f2ea;
-    --color-tertiary-dark: #906d5b;
-    --color-tertiary: #a98572;
-    --color-tertiary-light: rgb(183, 170, 164);
-    --color-tertiary-lighter: rgb(251, 246, 244);
-    --color-greys-light: rgb(236, 233, 221);
-    --color-greys-lightest: #ffffff;
+    /* --- Color Palette (What the colors ARE) --- */
+    --white: #ffffff;
+    --sand: rgb(236, 233, 221);
 
-    /* Text */
-    --color-heading: var(--color-tertiary);
-    --color-body-text: var(--color-tertiary);
-    --color-body-light: var(--color-tertiary-light);
+    --cream-100: #f8f2ea;
+    --cream-200: #f9f1e2;
+    --cream-300: blanchedalmond;
 
-    /* Backgrounds */
-    --color-page-bg: var(--color-greys-light);
-    --color-card-bg: var(--color-secondary-lghter);
-    --color-header-bg: var(--color-secondary-light);
-    --color-highlight-bg: var(--color-greys-lightest);
+    --brown-100: rgb(251, 246, 244);
+    --brown-300: rgb(183, 170, 164);
+    --brown-500: #a98572;
 
-    /* Shape and spacing */
+    --coral-500: coral;
+    --coral-600: rgb(255, 107, 53);
+
+    --blue-100: aliceblue;
+    --blue-500: cornflowerblue;
+    --blue-600: rgb(85, 128, 209);
+
+    /* --- Semantic Colors (Where they are USED) --- */
+    /* Surfaces */
+    --bg-page: var(--sand);
+    --bg-header: var(--cream-300);
+    --bg-card: var(--cream-200);
+    --bg-card-active: var(--white);
+    --bg-subtle: var(--brown-100);
+
+    /* Text & Headings */
+    --text-main: var(--brown-500);
+    --text-muted: var(--brown-300);
+    --text-heading: var(--brown-500);
+    --text-heading-hover: var(--coral-600);
+
+    /* Brand & Accents */
+    --accent-coral: var(--coral-500);
+    --accent-blue: var(--blue-500);
+    --accent-blue-hover: var(--blue-600);
+    --accent-blue-soft: var(--blue-100);
+
+    /* Shape & Spacing */
     --radius: 1rem;
-    --radius-text: 0.375em;
-    --padding-text: 0.1em 0.25em;
     --gap: 1.5rem;
 
-    /* Font Size */
+    /* Typography */
     --fluid-14-16: clamp(0.875rem, 0.8239rem + 0.2273vw, 1rem);
 
     /* Layout */
     --header-h: 158px;
-    /* Hero image height: one place to control it. Both the image height
-     and the sticky "top" read from this, so they stay in sync.
-     Overridden for mobile in the media query. */
-    --hero-h: 120svh;
 }
 
 /* ==========================================
-   2. GLOBAL STYLES - Resets
+   2. Resets & Base Defaults
    ========================================== */
 *,
 *::before,
 *::after {
     box-sizing: border-box;
 }
+
 body {
     margin: 0;
     padding: 0;
     font-family: "Plus Jakarta Sans", sans-serif;
-    background-color: var(--color-page-bg);
-    color: var(--color-secondary);
+    background-color: var(--bg-page);
+    color: var(--accent-coral);
     font-size: var(--fluid-14-16);
     line-height: 1.5;
 }
+
 h1,
 h2,
 h3,
@@ -75,20 +84,24 @@ h6,
 p {
     margin: 0;
 }
+
 a {
     text-decoration: none;
     color: inherit;
 }
+
 ul {
     list-style: none;
     margin: 0;
     padding: 0;
 }
+
 ol {
     list-style: decimal;
     margin: 0;
     padding-left: 1.25rem;
 }
+
 img {
     max-width: 100%;
     display: block;
@@ -98,13 +111,13 @@ input,
 textarea {
     font-family: inherit;
     font-size: inherit;
-    border: 1px solid var(--color-secondary);
+    border: 1px solid var(--accent-coral);
     padding: 0.5em;
 }
 
 button {
     height: 2.5rem;
-    color: coral;
+    color: var(--accent-coral);
     font-weight: 500;
 }
 
@@ -117,65 +130,84 @@ summary h3 {
 }
 
 /* ==========================================
-   3. GLOBAL STYLES - Header with Main Nav
+   3. Header and Main Navigation
    ========================================== */
 header {
     text-align: center;
     padding: 0.25rem 0.75rem 0.75rem 0.75rem;
-    background-color: var(--color-header-bg);
+    background-color: var(--bg-header);
     position: sticky;
     top: 0;
     z-index: 100;
 }
-.site-title,
+
 header h1 a {
     font-family: "Gasoek One", Georgia, "Times New Roman", Times, serif;
     font-size: 3.8rem;
-    color: var(--color-primary);
+    color: var(--accent-blue);
     font-weight: normal;
 }
+
 .main-nav {
     display: flex;
     justify-content: center;
     font-weight: bold;
     text-align: center;
 }
+
 .main-nav li {
     font-size: var(--fluid-14-16);
     margin: 1em 0.125em;
 }
+
 .main-nav a {
     transition: background-color 0.2s ease-in;
     padding: 0.5em 1em;
 }
+
 .main-nav a:hover,
 .main-nav a:focus-visible,
 .main-nav a[aria-current="page"] {
-    background-color: var(--color-highlight-bg);
+    background-color: var(--bg-card-active);
     border-radius: 8px;
 }
 
 /* ==========================================
-   4. Shared Page Intro
+   4. Footer
    ========================================== */
-.intro {
+footer {
     display: flex;
     flex-direction: column;
-    padding: 2.5rem;
-    gap: 1rem;
     align-items: center;
+    background-color: var(--accent-blue);
+    width: 100%;
+    position: relative;
+    z-index: 10;
+    padding: 10rem 6rem;
+    color: var(--bg-header);
+    gap: 0.5rem;
+}
+
+footer p {
+    font-weight: 500;
+    max-width: 48ch;
+    text-align: center;
+}
+
+footer a {
+    text-decoration: underline;
 }
 
 /* ==========================================
-   5. Responsive Header
+   5. Media Queries
    ========================================== */
+/* Responsive Header */
 @media (max-width: 768px) {
     :root {
         --header-h: 130px; /* 425px to 768px */
     }
 
-    header h1 a,
-    .site-title {
+    header h1 a {
         font-size: 2.6rem;
     }
 
@@ -190,38 +222,9 @@ header h1 a {
     }
 }
 
-/* ==========================================
-   6. Animations and Smooth Scrolling
-   ========================================== */
 /* Reduced Motion Preference */
 @media (prefers-reduced-motion: reduce) {
     * {
         transition: none !important;
     }
-}
-
-/* ==========================================
-   7. Footer
-   ========================================== */
-
-footer {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background-color: var(--color-primary);
-    width: 100%;
-    position: relative;
-    z-index: 10;
-    padding: 10rem 6rem;
-    color: var(--color-secondary-light);
-    gap: 0.5rem;
-}
-
-footer p {
-    font-weight: 500;
-    max-width: 48ch;
-    text-align: center;
-}
-footer a {
-    text-decoration: underline;
 }

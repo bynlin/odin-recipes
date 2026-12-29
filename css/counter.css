@@ -18,7 +18,6 @@ Passenger Counter project styles
 }
 
 .counter-card {
-    /**/
     max-width: 30rem;
     border-radius: 1rem;
     padding: 1.5rem;
@@ -73,6 +72,10 @@ Passenger Counter project styles
     cursor: pointer;
 }
 
+/* ========================================================================
+   2. Profile & Like Button
+   ======================================================================== */
+
 .counter-profile {
     display: flex;
     flex-direction: column;
@@ -80,15 +83,16 @@ Passenger Counter project styles
     width: 100%;
     border-radius: 2rem;
     padding: 3rem;
-    background-color: var(--color-primary);
+    background-color: var(--accent-blue);
     position: relative;
     top: -1rem;
 }
+
 #profile-greeting {
     font-size: 1.5rem;
     font-weight: 500;
-    color: var(--color-primary);
-    background-color: var(--color-primary-light);
+    color: var(--accent-blue);
+    background-color: var(--accent-blue-soft);
     border: none;
     box-shadow: none;
     padding: 0.8em 3.5em;
@@ -99,19 +103,19 @@ Passenger Counter project styles
 
 .profile-msg {
     font-weight: 600;
-    color: var(--color-secondary-lghtest);
+    color: var(--cream-100);
     padding: 0.5em;
 }
 
 #profile-greeting:hover,
 #profile-greeting:focus-visible {
-    background-color: var(--color-secondary-lghtest);
+    background-color: var(--cream-100);
     cursor: pointer;
 }
 
 #profile-greeting:active {
-    color: var(--color-primary);
-    background-color: var(--color-primary-light);
+    color: var(--accent-blue);
+    background-color: var(--accent-blue-soft);
 }
 
 .post {
@@ -121,14 +125,14 @@ Passenger Counter project styles
 
 .msg {
     max-width: 40em;
-    color: var(--color-primary);
-    background-color: var(--color-secondary-lghtest);
+    color: var(--accent-blue);
+    background-color: var(--cream-100);
     border-radius: 1rem;
     padding: 2em;
 }
 
 .like-counter {
-    color: var(--color-primary-light);
+    color: var(--accent-blue-soft);
     font-weight: 700;
 }
 
@@ -136,19 +140,19 @@ Passenger Counter project styles
     font-size: 1rem;
     font-weight: 500;
     border: none;
-    background-color: var(--color-secondary-lghtest);
+    background-color: var(--cream-100);
     border-radius: 999px;
     padding: 0.5em 1.5em;
-    color: var(--color-primary-dark);
+    color: var(--accent-blue-hover);
     margin: 0.5rem;
     cursor: pointer;
 }
 
 .like-button:hover,
 .like-button:focus-visible {
-    background-color: var(--color-greys-lightest);
+    background-color: var(--bg-card-active);
 }
 
 .like-button:active {
-    background-color: var(--color-primary-light);
+    background-color: var(--accent-blue-soft);
 }

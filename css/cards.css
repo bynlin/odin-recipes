@@ -1,82 +1,45 @@
 /* cards.css
-Listing-page layouts, sticky background and cards 
+Listing-page layouts, fixed background and cards 
 */
 
 /* ==========================================
-   1. Background Image that Scrolls & Sticks
+   1. Fixed Background Image
    ========================================== */
 .bg-img {
-    /* Sticky = behaves like normal flow until it reaches the offset set by
-     "top" below, then it holds there while its parent (<main>) is in view. */
-    position: sticky;
-
-    /* The key formula. We want the image to lock when its BOTTOM edge meets
-     the viewport's bottom edge. At that moment its TOP edge sits
-     (image height - viewport height) above the screen, so top is negative:
-     100svh - 120svh = -20svh. */
-    /*changed from vh to svh as it stops the image jumping on phones as the browser 
-    toolbar shows and hides.*/
-    /* top: calc(100svh - var(--hero-h)); */
-
-    /* Images are inline by default; block removes the small gap under them. */
-    display: block;
-
-    /* Full width of the viewport. */
+    /* Fixed = removes the image from normal flow and pins it to the viewport */
+    position: fixed;
+    inset: 0;
     width: 100%;
-
-    /* Taller than the screen, driven by the same variable as "top". */
-    height: var(--hero-h);
-
-    /* Fill the box without stretching the photo. The overflow gets cropped. */
+    height: 100%;
     object-fit: cover;
-
-    /* When cropping, keep the BOTTOM of the photo (the part you like best),
-     centered horizontally. */
     object-position: bottom;
-
-    /* Back layer. The header's z-index: 100 keeps it above this. */
     z-index: 0;
 }
 
 /* ==========================================
-   2. Cards
+   2. Cards Masonry Layout
    ========================================== */
-.cards-food {
-    /* z-index only works on positioned elements, so give it a position.
-     "relative" changes nothing visually, it just enables z-index. */
-    position: relative;
-    /* Front layer, above the image (z-index 0). */
-    z-index: 2;
-    padding: 6rem;
-    /* CSS multi-column layout: On a wide screen, it fits 4 columns of 260px or wider. 
-  As the screen narrows, 4 columns would each drop below 260px, so the browser automatically drops to 3, then 2, then 1 column. 
-  It never goes above 4, even on a huge monitor. The columns just get wider instead. */
-    columns: 4 260px;
-    column-gap: var(--gap);
-    /* Make cards scroll up before the bg img locks in place */
-    margin-top: -58svh;
-}
+.cards-food,
 .cards-code {
     position: relative;
     z-index: 2;
     padding: 6rem;
     columns: 4 260px;
     column-gap: var(--gap);
-    margin-top: -58svh;
 }
 
 /* ==========================================
-   3. Card Styles
+   3. Card Base and Interactive States
    ========================================== */
 .card {
-    color: var(--color-body-text);
+    color: var(--text-main);
     display: flex;
     flex-direction: column;
     width: 100%; /* fills its column */
     margin: 0 0 var(--gap); /* bottom space only; matches column-gap */
     break-inside: avoid; /* stops a card splitting across columns */
     border-radius: var(--radius);
-    background-color: var(--color-card-bg);
+    background-color: var(--bg-card);
     padding: 3rem 2.5rem;
     gap: 1.5rem;
     opacity: 99%;
@@ -85,10 +48,29 @@ Listing-page layouts, sticky background and cards
         background-color 0.2s ease-in;
 }
 
-.card-description {
-    text-align: center;
-    font-weight: 600;
+/* Give static note cards the permanent "hovered" look */
+.card--static {
+    background-color: var(--bg-card-active);
+    opacity: 100%;
+    box-shadow: 2px 2px 10px 2px rgba(255, 127, 80, 0.15);
 }
+
+/* Only apply hover/focus transitions to interactive cards */
+.card:not(.card--static):hover,
+.card:not(.card--static):focus-within {
+    background-color: var(--bg-card-active);
+    opacity: 100%;
+    box-shadow: 2px 2px 10px 2px rgba(255, 127, 80, 0.15);
+}
+
+.card:not(.card--static):hover h2,
+.card:not(.card--static):focus-within h2 {
+    color: var(--text-heading-hover);
+}
+
+/* ------------------------------------------
+   3a) Card Typography & Dividers
+   ------------------------------------------ */
 .overline {
     font-size: 0.75rem;
     font-weight: 800;
@@ -97,136 +79,37 @@ Listing-page layouts, sticky background and cards
     text-transform: uppercase;
     margin: 0 0 0.25rem;
 }
+
 .card h2 {
     text-align: center;
     font-size: 1.4rem;
     font-weight: 800;
     line-height: 1.2;
-    color: var(--color-heading);
+    color: var(--text-heading);
 }
+
+.card-description {
+    text-align: center;
+    font-weight: 600;
+}
+
 .text-muted {
     font-size: 0.75rem;
     font-weight: 500;
     text-align: center;
 }
+
 .card hr {
-    width: 100%; /* Ensures it stretches horizontally */
-    height: 1px; /* Sets the thickness of the line */
-    border: none; /* Removes default browser borders */
-    background-color: var(--color-body-text); /* Sets the line color */
+    width: 100%;
+    height: 1px;
+    border: none;
+    background-color: var(--text-main);
     opacity: 50%;
-    /* margin: 16px 0; Adds spacing above and below */
-}
-.boxed {
-    display: inline-block;
-    border: 1px dashed var(--color-body-text);
-    border-radius: var(--radius-text);
-    padding: var(--padding-text);
-}
-/* --- For inline `` and ``` blocks */
-
-/* Shared look for both inline `<code>` and multi-line ```<pre>``` blocks */
-.card :not(pre) > code,
-.card pre {
-    background-color: #f4f4f5;
-    color: var(--color-secondary);
-    border-radius: 4px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 0.875em;
-    font-weight: 500;
 }
 
-/* Inline backticks padding */
-.card :not(pre) > code {
-    padding: 0.15em 0.4em;
-}
-
-/* Multi-line code block spacing & overflow safety */
-.card pre {
-    padding: 0.75rem 1rem;
-    margin: 0.5rem 0;
-    overflow-x: auto; /* Prevents long lines from breaking out of narrow cards */
-}
-
-/* Ensures the <code> inside <pre> inherits cleanly without extra padding */
-.card pre > code {
-    font-family: inherit;
-    font-size: inherit;
-    font-weight: inherit;
-    color: inherit;
-    background: none;
-    padding: 0;
-}
-
-/* ------------------------------------------------------
-   3a) Card Lists (1-, 2-, 3-level nesting)
-       Overrides global resets for ul and ol in main.css
-   ------------------------------------------------------  */
-
-/* Level 1 and general list indentation */
-.card ol,
-.card ul {
-    padding-left: 1.25rem;
-    margin-top: 0.5rem;
-}
-
-/* Level 1 bullets and numbers */
-.card ol {
-    list-style-type: decimal;
-}
-.card ul {
-    list-style-type: disc;
-}
-
-/* Level 2 bullets and numbers */
-.card ol ol {
-    list-style-type: lower-alpha;
-}
-.card ol ul,
-.card ul ul {
-    list-style-type: circle;
-}
-
-/* Level 3 bullets */
-.card ol ol ol {
-    list-style-type: lower-roman;
-}
-
-.card ol ul ol,
-.card ul ol ol {
-    list-style-type: lower-alpha;
-}
-
-.card ol ul ul,
-.card ul ul ul {
-    list-style-type: square;
-}
-
-/* Vertical spacing between all list items */
-.card li:not(:last-child) {
-    margin-bottom: 0.5rem;
-}
-
-/* +++ Give code-card the permanent "hovered" look +++ */
-.card--static {
-    background-color: var(--color-highlight-bg);
-    opacity: 100%;
-    box-shadow: 2px 2px 10px 2px rgba(255, 127, 80, 0.15);
-}
-
-/* +++ Only apply hover/focus transitions to interactive cards +++ */
-.card:not(.card--static):hover,
-.card:not(.card--static):focus-within {
-    background-color: var(--color-highlight-bg);
-    opacity: 100%;
-    box-shadow: 2px 2px 10px 2px rgba(255, 127, 80, 0.15);
-}
-
-.card:not(.card--static):hover h2,
-.card:not(.card--static):focus-within h2 {
-    color: var(--color-secondary-dark);
-}
-
+/* ------------------------------------------
+   3b) Card Media
+   ------------------------------------------ */
 .recipe-image {
     overflow: hidden;
     border-radius: var(--radius);
@@ -244,6 +127,85 @@ Listing-page layouts, sticky background and cards
     transform: scale(1.1);
 }
 
+/* ------------------------------------------
+   3c) Card Code Blocks (inline `` and ```)
+   ------------------------------------------ */
+.card :not(pre) > code,
+.card pre {
+    background-color: #f4f4f5;
+    color: var(--accent-coral);
+    border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.875em;
+    font-weight: 500;
+}
+
+.card :not(pre) > code {
+    padding: 0.15em 0.4em;
+}
+
+.card pre {
+    padding: 0.75rem 1rem;
+    margin: 0.5rem 0;
+    overflow-x: auto; /* Prevents long lines from breaking out of narrow cards */
+}
+
+.card pre > code {
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    color: inherit;
+    background: none;
+    padding: 0;
+}
+
+/* ------------------------------------------
+   3d) Card Lists (1-, 2-, 3-level nesting)
+       Overrides global resets in main.css
+   ------------------------------------------ */
+.card ol,
+.card ul {
+    padding-left: 1.25rem;
+    margin-top: 0.5rem;
+}
+
+/* Level 1 */
+.card ol {
+    list-style-type: decimal;
+}
+.card ul {
+    list-style-type: disc;
+}
+
+/* Level 2 */
+.card ol ol {
+    list-style-type: lower-alpha;
+}
+.card ol ul,
+.card ul ul {
+    list-style-type: circle;
+}
+
+/* Level 3 */
+.card ol ol ol {
+    list-style-type: lower-roman;
+}
+.card ol ul ol,
+.card ul ol ol {
+    list-style-type: lower-alpha;
+}
+.card ol ul ul,
+.card ul ul ul {
+    list-style-type: square;
+}
+
+.card li:not(:last-child) {
+    margin-bottom: 0.5rem;
+}
+
+/* ------------------------------------------
+   3e) Card Links & Buttons
+   ------------------------------------------ */
 .ext-links {
     display: flex;
     flex-direction: column;
@@ -275,8 +237,8 @@ a.card .overline::after,
 }
 
 .btn.light {
-    border: 1px solid var(--color-body-text);
-    color: var(--color-body-text);
+    border: 1px solid var(--text-main);
+    color: var(--text-main);
     transition:
         background-color ease 0.3s,
         color ease 0.3s;
@@ -285,9 +247,9 @@ a.card .overline::after,
 
 .btn:hover,
 .btn:focus-visible {
-    background-color: var(--color-tertiary-lighter);
-    color: var(--color-secondary);
-    border: 1px solid var(--color-secondary);
+    background-color: var(--bg-subtle);
+    color: var(--accent-coral);
+    border: 1px solid var(--accent-coral);
 }
 
 .txt-link {
@@ -299,49 +261,13 @@ a.card .overline::after,
 
 .txt-link:hover,
 .txt-link:focus-visible {
-    color: var(--color-secondary);
+    color: var(--accent-coral);
 }
 
 /* ==========================================
-   4. Card is-focused (Removed since I found out this is bad for accessibility)
+   4. Responsive Cards Padding
    ========================================== */
-/* .is-focused {
-    background-color: var(--color-secondary-lghtest); */
-/* ---comment: where the card's top edge must land when scrolled to */
-/* scroll-margin-top: calc(var(--header-h) + 2rem);
-    position: relative;  */
-/* ---comment: Make entire card clickable 1: This traps the overlay inside the card 
-} */
-/* .is-focused h2 a::after { */
-/* ---comment: generates a blank visual element out of thin air right after the link text*/
-/* content: ""; */
-/* ---comment: removes this blank element from the normal text flow so it can be stretched.*/
-/* position: absolute; */
-/* ---comment: Make entire card clickable 2: makes the invisible overlay fill the card, 
-  because the card (.full-recipe) is position: relative 
-  Lenis sees a normal #link click, so script.js doesn’t change, 
-  and your scroll-margin-top still applies. Keyboard users can 
-  also Tab to the link, which they couldn’t with a plain 
-  clickable <article>*/
-/* inset: 0;
-}
-.is-focused:focus-within {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 2px;
-}  */
-
-/* ==========================================
-   5. Responsive Hero Image and Cards Padding
-   ========================================== */
-/* On smaller screens, the image becomes exactly one screen tall.
-   top = 100svh - 100svh = 0, so it pins to the viewport as a backdrop
-   and the cards scroll over it. Same code, just one variable changed. */
-/*   --hero-h controls the height of the listing-page background image. 
-   It is used by .bg-img and its sticky positioning calculation.*/
 @media (max-width: 768px) {
-    :root {
-        --hero-h: 100svh;
-    }
     .cards-food,
     .cards-code {
         padding: 3rem;

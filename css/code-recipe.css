@@ -15,7 +15,7 @@ Shared coding sandbox styles*/
    ========================================== */
 .section-label {
     font-weight: 700;
-    color: var(--color-tertiary-light);
+    color: var(--text-muted);
     text-align: center;
 }
 .study .section-label {
@@ -26,7 +26,7 @@ Shared coding sandbox styles*/
    3. Description
    ========================================== */
 .description {
-    color: var(--color-tertiary-light);
+    color: var(--text-muted);
     font-size: var(--fluid-14-16);
     font-weight: 500;
     text-align: center;
@@ -48,18 +48,29 @@ Shared coding sandbox styles*/
     flex: 1;
 }
 .link.blue {
-    background-color: var(--color-primary);
-    color: var(--color-primary-light);
+    background-color: var(--accent-blue);
+    color: var(--accent-blue-soft);
 }
 .link.blue:hover,
 .link.blue:focus-visible {
-    background-color: var(--color-primary-dark);
+    background-color: var(--accent-blue-hover);
 }
 .link.light {
-    background-color: var(--color-primary-light);
-    color: var(--color-primary);
+    background-color: var(--accent-blue-soft);
+    color: var(--accent-blue);
 }
 .link.light:hover,
 .link.light:focus-visible {
-    background-color: var(--color-greys-lightest);
+    background-color: var(--bg-card-active);
+}
+
+/* ==========================================
+   5. Shared Page Intro 
+   ========================================== */
+.intro {
+    display: flex;
+    flex-direction: column;
+    padding: 2.5rem;
+    gap: 1rem;
+    align-items: center;
 }
