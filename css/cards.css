@@ -14,8 +14,9 @@ Listing-page layouts, sticky background and cards
      the viewport's bottom edge. At that moment its TOP edge sits
      (image height - viewport height) above the screen, so top is negative:
      100svh - 120svh = -20svh. */
-    top: calc(100svh - var(--hero-h)); /*changed from vh to svh as it stops the 
-  image jumping on phones as the browser toolbar shows and hides.*/
+    /*changed from vh to svh as it stops the image jumping on phones as the browser 
+    toolbar shows and hides.*/
+    /* top: calc(100svh - var(--hero-h)); */
 
     /* Images are inline by default; block removes the small gap under them. */
     display: block;
@@ -206,16 +207,24 @@ Listing-page layouts, sticky background and cards
     margin-bottom: 0.5rem;
 }
 
-.card:hover h2,
-.card:focus-within h2 {
-    color: var(--color-secondary-dark);
-}
-
-.card:hover,
-.card:focus-within {
+/* +++ Give code-card the permanent "hovered" look +++ */
+.card--static {
     background-color: var(--color-highlight-bg);
     opacity: 100%;
     box-shadow: 2px 2px 10px 2px rgba(255, 127, 80, 0.15);
+}
+
+/* +++ Only apply hover/focus transitions to interactive cards +++ */
+.card:not(.card--static):hover,
+.card:not(.card--static):focus-within {
+    background-color: var(--color-highlight-bg);
+    opacity: 100%;
+    box-shadow: 2px 2px 10px 2px rgba(255, 127, 80, 0.15);
+}
+
+.card:not(.card--static):hover h2,
+.card:not(.card--static):focus-within h2 {
+    color: var(--color-secondary-dark);
 }
 
 .recipe-image {
@@ -230,8 +239,8 @@ Listing-page layouts, sticky background and cards
     transition: transform 0.2s ease-in;
 }
 
-.card:hover .recipe-image img,
-.card:focus-within .recipe-image img {
+.card:not(.card--static):hover .recipe-image img,
+.card:not(.card--static):focus-within .recipe-image img {
     transform: scale(1.1);
 }
 
@@ -242,15 +251,9 @@ Listing-page layouts, sticky background and cards
     margin-top: 0.5rem;
 }
 
-/* .ext-links a::after {
-    content: " \2197\FE0E";
-    content: " \2197\FE0E" / "";
-    display: inline-block;
-    margin-left: 0.5em;
-} */
-
 .ext-links a::after,
-a.card .overline::after {
+a.card .overline::after,
+.overline.has-ext-icon::after {
     content: "";
     content: "" / "";
     display: inline-block;
