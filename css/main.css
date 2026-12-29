@@ -218,7 +218,7 @@ footer a {
 
 @media (max-width: 425px) {
     :root {
-        --header-h: 128px; /* 424px and below */
+        --header-h: 127px; /* 424px and below */
     }
 }
 
