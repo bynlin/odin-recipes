@@ -13,6 +13,12 @@ title: "[ Code ] Odin Recipes"
         {% assign landing_page = site['code-expanded-cards'] | where: 'relative_path', '_code-expanded-cards/landing-page.md' | first %}
         {% include code-expanded-card.html code_card=landing_page %}
 
+        {% assign naming_css_color_variables = site['code-cards'] | where: 'relative_path', '_code-cards/naming-css-color-variables.md' | first %}
+        {% include code-card.html code_card=naming_css_color_variables %}
+
+        {% assign accessible_emojis = site['code-cards'] | where: 'relative_path', '_code-cards/accessible-emojis.md' | first %}
+        {% include code-card.html code_card=accessible_emojis %}
+
         {% assign counter = site['code-recipes'] | where: 'relative_path', '_code-recipes/counter.html' | first %}
         {% include code-recipe-card.html code_recipe=counter %}
 
@@ -30,8 +36,5 @@ title: "[ Code ] Odin Recipes"
 
         {% assign quick_jot = site['code-cards'] | where: 'relative_path', '_code-cards/quick-jot.md' | first %}
         {% include code-card.html code_card=quick_jot %}
-
-        {% assign accessible_emojis = site['code-cards'] | where: 'relative_path', '_code-cards/accessible-emojis.md' | first %}
-        {% include code-card.html code_card=accessible_emojis %}
     </section>
 </main>

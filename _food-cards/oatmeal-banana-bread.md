@@ -1,5 +1,4 @@
 ---
-overline: "Found"
 image: /assets/oatmeal-banana-bread.jpg
 image_alt: "Sliced chocolate chip oatmeal banana bread served on parchment paper over a white board and green napkin."
 image_width: 1200

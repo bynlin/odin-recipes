@@ -1,5 +1,5 @@
-<article id="{{ include.food_card.title | slugify }}" class="card is-focused">
-    <p class="overline">{{ include.food_card.overline }}</p>
+<article id="{{ include.food_card.title | slugify }}" class="card card--static">
+    <p class="overline"><span aria-hidden="true">🤦</span> Aga-Aga-Ma</p>
 
     {% if include.food_card.image %}
         <div class="recipe-image">
@@ -17,5 +17,15 @@
         <a href="#{{ include.food_card.title | slugify }}">{{ include.food_card.title }}</a>
     </h2>
 
+    {% if include.food_card.description %}
+        <p class="card-description">{{ include.food_card.description }}</p>
+        <hr>
+    {% endif %}
+
     {{ include.food_card.content | markdownify }}
+
+    {% if include.food_card.date_label %}
+        <hr>
+        <p class="text-muted">{{ include.food_card.date_label }}</p>
+    {% endif %}
 </article>

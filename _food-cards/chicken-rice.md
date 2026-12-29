@@ -1,5 +1,4 @@
 ---
-overline: "Aga-Aga Ma"
 image: /assets/chicken-rice.jpg
 image_alt: "Hainanese chicken rice served with sliced cucumber and dipping sauce."
 image_width: 1000

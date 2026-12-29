@@ -15,7 +15,7 @@ date_label: "30 October 2026"
     >Github Repo</a>
 </div>
 
-<hr>
+<hr class="dotted">
 
 <details markdown="1">
 <summary><h3>I) Study and Structure HTML</h3></summary>

@@ -1,5 +1,4 @@
 ---
-overline: "Aga-Aga Ma"
 image: /assets/bak-kut-teh.jpg
 image_alt: "A bowl of clear Asian soup with pork pieces, white shimeji mushrooms, and ginger on a wooden table."
 image_width: 800

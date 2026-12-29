@@ -31,9 +31,15 @@ title: "[ Food ] Odin Recipes"
                 <h2>{{ recipe.title }}</h2>
 
                 <!-- 4. Info -->
-                <p>{{ recipe.description }}</p>
+                {% if recipe.description %}
+                    <p class="card-description">{{ recipe.description }}</p>
+                {% endif %}
 
                 <!-- 5. Date (optional) -->
+                {% if recipe.date_label %}
+                    <hr>
+                    <p class="text-muted">{{ recipe.date_label }}</p>
+                {% endif %}
             </a>
         {% endfor %}
 
