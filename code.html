@@ -10,6 +10,12 @@ title: "[ Code ] Odin Recipes"
     <img src="{{ '/assets/bg-code.jpg' | relative_url }}" alt="" class="bg-img" width="2000" height="1243">
 
     <section class="cards-code">
+        <!--
+            On code.html, you actually aren't using a % for % loop yet—you manually pick each card
+            one by one using | where: 'relative_path', ... | first so you can control their exact order
+            in the masonry columns (e.g., Landing Page first, then Counter, Min-Height, Flexbox 2, etc.).
+        -->
+
         {% assign landing_page = site['code-expanded-cards'] | where: 'relative_path', '_code-expanded-cards/landing-page.md' | first %}
         {% include code-expanded-card.html code_card=landing_page %}
 

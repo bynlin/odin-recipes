@@ -19,7 +19,7 @@
 
     {% if include.food_card.description %}
         <p class="card-description">{{ include.food_card.description }}</p>
-        <hr>
+        <hr class="dotted">
     {% endif %}
 
     {{ include.food_card.content | markdownify }}

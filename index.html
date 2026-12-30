@@ -10,41 +10,17 @@ title: "[ Food ] Odin Recipes"
     <img src="{{ '/assets/bg-food.jpg' | relative_url }}" alt="" class="bg-img" width="2000" height="2466">
 
     <section class="cards-food">
+        <!--
+            On index.html, you use | sort: 'title' and a % for % loop to automatically
+            grab and render everything in food-recipes and food-cards.
+        -->
+
         {% assign food_recipes = site['food-recipes'] | sort: 'title' %}
-
-        {% for recipe in food_recipes %}
-            <a href="{{ recipe.url | relative_url }}" class="card">
-                <!-- 1. Overline -->
-                <p class="overline">{{ recipe.overline }}</p>
-
-                <!-- 2. Image -->
-                <div class="recipe-image">
-                    <img
-                        src="{{ recipe.image | relative_url }}"
-                        alt="{{ recipe.image_alt }}"
-                        width="{{ recipe.image_width }}"
-                        height="{{ recipe.image_height }}"
-                    >
-                </div>
-
-                <!-- 3. Section-Label -->
-                <h2>{{ recipe.title }}</h2>
-
-                <!-- 4. Info -->
-                {% if recipe.description %}
-                    <p class="card-description">{{ recipe.description }}</p>
-                {% endif %}
-
-                <!-- 5. Date (optional) -->
-                {% if recipe.date_label %}
-                    <hr>
-                    <p class="text-muted">{{ recipe.date_label }}</p>
-                {% endif %}
-            </a>
+        {% for food_recipe_card in food_recipes %}
+            {% include food-recipe-card.html food_recipe_card=food_recipe_card %}
         {% endfor %}
 
         {% assign food_cards = site['food-cards'] | sort: 'title' %}
-
         {% for food_card in food_cards %}
             {% include food-card.html food_card=food_card %}
         {% endfor %}

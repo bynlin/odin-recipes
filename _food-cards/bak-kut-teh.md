@@ -4,6 +4,8 @@ image_alt: "A bowl of clear Asian soup with pork pieces, white shimeji mushrooms
 image_width: 800
 image_height: 1100
 title: "Bak Kut Teh"
+description: Pork Ribs Soup
+date_label: Thick Dark Soy Sauce with Chilli Padi and Garlic
 ---
 
 1. Rub salt all over bak kut then rinse the salt off

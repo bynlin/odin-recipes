@@ -1,0 +1,29 @@
+<a href="{{ include.food_recipe_card.url | relative_url }}" class="card">
+    <!-- 1. Overline -->
+    <p class="overline">{{ include.food_recipe_card.overline }}</p>
+
+    <!-- 2. Image -->
+    <div class="recipe-image">
+        <img
+            src="{{ include.food_recipe_card.image | relative_url }}"
+            alt="{{ include.food_recipe_card.image_alt }}"
+            width="{{ include.food_recipe_card.image_width }}"
+            height="{{ include.food_recipe_card.image_height }}"
+            loading="lazy"
+        >
+    </div>
+
+    <!-- 3. Section-Label -->
+    <h2>{{ include.food_recipe_card.title }}</h2>
+
+    <!-- 4. Info -->
+    {% if include.food_recipe_card.description %}
+        <p class="card-description">{{ include.food_recipe_card.description }}</p>
+    {% endif %}
+
+    <!-- 5. Date (optional) -->
+    {% if include.food_recipe_card.date_label %}
+        <hr>
+        <p class="text-muted">{{ include.food_recipe_card.date_label }}</p>
+    {% endif %}
+</a>
