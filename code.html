@@ -19,6 +19,9 @@ title: "[ Code ] Odin Recipes"
         {% assign landing_page = site['code-expanded-cards'] | where: 'relative_path', '_code-expanded-cards/landing-page.md' | first %}
         {% include code-expanded-card.html code_card=landing_page %}
 
+        {% assign jekyll_architecture_note = site['code-cards'] | where: 'relative_path', '_code-cards/jekyll-architecture-note.md' | first %}
+        {% include code-card.html code_card=jekyll_architecture_note %}
+
         {% assign naming_css_color_variables = site['code-cards'] | where: 'relative_path', '_code-cards/naming-css-color-variables.md' | first %}
         {% include code-card.html code_card=naming_css_color_variables %}
 
