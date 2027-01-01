@@ -4,87 +4,94 @@ description: "Create a responsive landing page referencing a provided image."
 date_label: "30 October 2026"
 ---
 
-<div class="ext-links">
-    <a
-        href="https://bynlin.github.io/odin-landing-page"
-        class="btn light"
-    >View</a>
-    <a
-        href="https://github.com/bynlin/odin-landing-page"
-        class="txt-link"
-    >Github Repo</a>
-</div>
+[View](https://bynlin.github.io/odin-landing-page){: .btn .light}
+[Github Repo](https://github.com/bynlin/odin-landing-page){: .txt-link}
+{: .ext-links}
 
-<hr class="dotted">
+---
+{: .dotted}
 
 <details markdown="1">
-<summary><h3>I) Study and Structure HTML</h3></summary>
-1. Study the layout and design to identify, organise and structure contents:
-    1. Major page landmarks like:
-        - `<header>` (logo, site title, search bar), `<nav>`, `<main>`, `<aside>`, `<footer>`
-    2. Sectioning and grouping content like `<article>`, `<section>`, `<div>`
-    3. Heading and content hierarchy like
-        - `<h1>` (one per page)
-        - `<h2>` to `<h6>` (nested subheadings in strict descending order without skipping levels)
-        - Block-level content like `<p>`, `<ul>`, `<ol>`, `<dl>`, `<blockquote>`, `<table>`, `<figures>`, `<form>`;
-        - In-line/phrasing content like `<a>`, `<strong>`, `<em>`, `<code>`, `<span>`, `<img>`
-2. Add elements to HTML hierarchically, starting from container sections to subsections then to inline content.
-3. **Tip:** When studying the design, note which values repeat. If the same gap or radius show up many times, it earns a variable. If something appears once, hardcode it and skip the variable. This keeps `:root` from getting bloated.
+<summary>I) Study and Structure HTML</summary>
+
+1. **Audit the layout** to map out semantic HTML before writing CSS:
+    * **Landmarks:** `<header>`, `<nav>`, `<main>`, `<aside>`, `<footer>`
+    * **Sectioning:** `<article>`, `<section>`, `<div>`
+    * **Headings:** One `<h1>` per page; `<h2>`–`<h6>` in strict descending order without skipping levels.
+    * **Content:** Block (`<p>`, `<ul>`, `<ol>`, `<dl>`, `<blockquote>`, `<table>`, `<figure>`, `<form>`) vs. inline (`<a>`, `<strong>`, `<em>`, `<code>`, `<span>`, `<img>`).
+2. **Build top-down:** Add outer container sections first, then subsections, then inline content.
+3. **Spot repeating values:** If a gap, radius, or color repeats across sections, make it a CSS variable in `:root`. If it appears once, hardcode it to avoid bloating `:root`.
 </details>
 
 <details markdown="1">
-<summary><h3>II) Set up CSS</h3></summary>
-1. Set up CSS resets.
-2. Set up base styles on body.
-3. Set up image defaults.
-4. Set up variables (Typography, Shape and Depth, Layout, Motion, Layering, Semantic color roles).
-</details>
+<summary>II) Set Up CSS</summary>
 
-<details markdown="1">
-<summary><h3>III) Page Layout</h3></summary>
-1. Use 'layout constraints' method to size and position sections.
-2. Use 2 layout containers:
+1. **Resets:** `box-sizing: border-box;` and zero out default margins/paddings.
+2. **Base defaults:** Set `font-family`, `font-size`, `line-height`, and default colors on `body`.
+3. **Media defaults:** Make images responsive by default (`max-width: 100%; height: auto; display: block;`).
+4. **Variables:** Define tokens in `:root` (Typography, Shape/Radius, Layout, Motion, Layering, Semantic colors).
 
-```
-.container {
-    max-width: 64rem;
-    margin-inline: auto; 
-    padding-inline: 1rem;
-}
-```
-```
-.container-narrow {
-    margin-block: 5rem; 
-    padding-block: 3rem
-}
-```
-3. It only hit home for me at this point that `.container.bubble` means the element will take in declarations from both `.container` and `.bubble` and if I add declarations to `.container.bubble`, the element will take them in too!
+[CSS Resets by Josh W Comeau](https://www.joshwcomeau.com/css/custom-css-reset/){: style="text-decoration: underline;"}
+[CSS Resets by CSS Tricks](https://css-tricks.com/notes-on-josh-comeaus-custom-css-reset/){: style="text-decoration: underline;"}
 
 </details>
 
 <details markdown="1">
-<summary><h3>IV) Decipher Wrapping</h3></summary>
-1. Sort through the wrapping.
-2. 1st wrapper: Full-width background color wrapper.
-3. 2nd wrapper: Centered Layout Container.
-4. 3rd wrapper: Flex Parent Component.
-5. Individual children wrapper.
+<summary>III) Page Layout & Containers</summary>
+
+1. Use reusable layout constraint classes to size and center sections consistently:
+
+   ```css
+   .container {
+       max-width: 64rem;
+       margin-inline: auto; 
+       padding-inline: 1rem;
+   }
+
+   .container-narrow {
+       margin-block: 5rem; 
+       padding-block: 3rem;
+   }
+   ```
+
+2. **Chained classes (`.container.bubble`):** Writing selectors without a space targets an element that has **both** classes (`class="container bubble"`). **It inherits styles from `.container`, `.bubble`, and any rules specific to `.container.bubble`**.
 </details>
 
 <details markdown="1">
-<summary><h3>V) Decipher Targetting</h3></summary>
-1. Deciphering how I should add classes & write selectors to target the elements:
-2. There are a lot of times I was writing declarations correctly, e.g. applying styles or flex properties, but it wasn't reflecting. So I thought I was writing them wrong. But then I realise I was targeting wrongly instead, like, img nested deeply in .card should be `.card img` but I tried stuff like, `.card.img` or `.book.img`, etc.
+<summary>IV) Wrapper Hierarchy</summary>
+
+Structure full-bleed sections from outside in using four distinct layers:
+1. **Background wrapper:** Full-width (`100%`) container for background colors or images.
+2. **Layout container (`.container`):** Constrains `max-width` and centers content horizontally (`margin-inline: auto`).
+3. **Flex/Grid parent:** Controls alignment and `gap` between items.
+4. **Child items:** Individual cards, text blocks, or media elements.
 </details>
 
 <details markdown="1">
-<summary><h3>VI) Make Responsive</h3></summary>
-1. Deciphering how I should write so that the landing page flexes:
-2. I have the most difficulty with flexing images.
-3. Problem: telling an image to flex so that it does not overspill its container and so that it fill its container as the container flexes accordingly to viewport changes. max-width min-width width height height-auto.
+<summary>V) Targeting Elements</summary>
+
+When valid CSS declarations don't show up, check the selector's space:
+* **Descendant selector (`.card img` — with a space):** Targets an `<img>` nested anywhere *inside* `.card`.
+* **Chained selector (`.card.img` — no space):** Targets a single element that has *both* `.card` and `.img` classes (which won't match a nested `<img>`).
 </details>
 
 <details markdown="1">
-<summary><h3>VII) Optimize</h3></summary>
-1. Reviewing and refining user experience like making 'go to section' scroll instead of smack
+<summary>VI) Responsive Images</summary>
+
+* **Prevent overflow while keeping aspect ratio:**
+  ```css
+  img {
+      max-width: 100%;
+      height: auto;
+      display: block; /* removes baseline gap */
+  }
+  ```
+* **Fill a fixed-size container without stretching:** Set `width: 100%; height: 100%; object-fit: cover;` on the `<img>` inside a sized parent.
+</details>
+
+<details markdown="1">
+<summary>VII) UX Polish</summary>
+
+* **Smooth anchor scrolling:** Add `scroll-behavior: smooth;` on `html` so in-page links glide smoothly instead of jumping abruptly.
+* **Sticky header offset:** Add `scroll-margin-top` to target sections so sticky headers don't cover the section heading after scrolling.
 </details>

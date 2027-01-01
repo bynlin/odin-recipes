@@ -6,7 +6,7 @@ Global variables, resets, header, and footer
    1. Variables
    ========================================== */
 :root {
-    /* --- Color Palette (What the colors ARE) --- */
+    /* --- Color Palette (Primitives / What the colors ARE) --- */
     --white: #ffffff;
     --sand: rgb(236, 233, 221);
 
@@ -123,10 +123,6 @@ button {
 
 summary {
     cursor: pointer;
-}
-
-summary h3 {
-    display: inline;
 }
 
 /* ==========================================

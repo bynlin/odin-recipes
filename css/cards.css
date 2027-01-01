@@ -119,6 +119,14 @@ Listing-page layouts, fixed background and cards
     border-top: 2px dotted var(--text-main); /* or use 1px dashed var(--text-main) */
 }
 
+.card details summary {
+    font-weight: 700;
+}
+
+.card details p {
+    margin-top: 0.75rem;
+}
+
 /* ------------------------------------------
    3b) Card Media
    ------------------------------------------ */

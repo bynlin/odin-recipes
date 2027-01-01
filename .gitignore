@@ -1,3 +1,21 @@
+# Jekyll
 _site/
 .jekyll-cache/
+.sass-cache/
+.jekyll-metadata
+
+# Node
 node_modules/
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# Logs & temp
+*.log
+tmp/
+temp/
