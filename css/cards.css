@@ -127,6 +127,16 @@ Listing-page layouts, fixed background and cards
     margin-top: 0.75rem;
 }
 
+.card-dates {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.card-dates p {
+    margin: 0;
+}
+
 /* ------------------------------------------
    3b) Card Media
    ------------------------------------------ */

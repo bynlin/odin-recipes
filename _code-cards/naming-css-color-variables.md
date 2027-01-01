@@ -1,7 +1,7 @@
 ---
 title: "Naming CSS Color Variables"
 description: "Separate what a color looks like from where it is used."
-date_label: "30 December 2026"
+created_at: 2026-12-30
 ---
 
 Use a two-tier token system in `:root`:

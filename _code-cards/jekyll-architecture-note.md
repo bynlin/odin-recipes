@@ -1,7 +1,7 @@
 ---
 title: "How Jekyll Assembles Pages"
 description: "Separating data, layouts, reusable UI components, and Liquid assembly."
-date_label: "30 December 2026"
+created_at: 2026-12-30
 ---
 
 Jekyll separates what your content is from how it looks, then uses Liquid to stitch them together into static HTML pages.

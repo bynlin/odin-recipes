@@ -22,8 +22,21 @@
 
     {{ include.code_card.content | markdownify }}
 
-    {% if include.code_card.date_label %}
+    {% if include.code_card.created_at or include.code_card.updated_at or include.code_card.date_label %}
         <hr>
-        <p class="text-muted">{{ include.code_card.date_label }}</p>
+
+        <div class="card-dates">
+            {% if include.code_card.created_at %}
+                <p class="text-muted">Created: {{ include.code_card.created_at | date: '%-d %B %Y' }}</p>
+            {% endif %}
+
+            {% if include.code_card.updated_at %}
+                <p class="text-muted">Edited: {{ include.code_card.updated_at | date: '%-d %B %Y' }}</p>
+            {% endif %}
+
+            {% if include.code_card.date_label %}
+                <p class="text-muted">{{ include.code_card.date_label }}</p>
+            {% endif %}
+        </div>
     {% endif %}
 </article>

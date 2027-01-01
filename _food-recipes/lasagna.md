@@ -1,5 +1,4 @@
 ---
-overline: Found
 title: Lasagna
 description: This lasagna recipe takes a little work, but it is so satisfying and filling that it's worth it.
 image: /assets/lasagna.jpg

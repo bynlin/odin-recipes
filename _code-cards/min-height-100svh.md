@@ -1,6 +1,6 @@
 ---
 title: "min-height: 100svh;"
-date_label: "28 October 2026"
+created_at: 2026-10-28
 ---
 
 1. What happens when we set `min-height: 100svh;` on `body`?

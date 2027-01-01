@@ -19,8 +19,21 @@
         <p class="card-description">{{ include.code_recipe.description }}</p>
     {% endif %}
 
-    {% if include.code_recipe.date_label %}
+    {% if include.code_recipe.created_at or include.code_recipe.updated_at or include.code_recipe.date_label %}
         <hr>
-        <p class="text-muted">{{ include.code_recipe.date_label }}</p>
+
+        <div class="card-dates">
+            {% if include.code_recipe.created_at %}
+                <p class="text-muted">Created: {{ include.code_recipe.created_at | date: '%-d %B %Y' }}</p>
+            {% endif %}
+
+            {% if include.code_recipe.updated_at %}
+                <p class="text-muted">Edited: {{ include.code_recipe.updated_at | date: '%-d %B %Y' }}</p>
+            {% endif %}
+
+            {% if include.code_recipe.date_label %}
+                <p class="text-muted">{{ include.code_recipe.date_label }}</p>
+            {% endif %}
+        </div>
     {% endif %}
 </a>

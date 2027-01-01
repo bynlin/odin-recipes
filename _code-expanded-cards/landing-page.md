@@ -1,7 +1,8 @@
 ---
 title: "Landing Page"
 description: "Create a responsive landing page referencing a provided image."
-date_label: "30 October 2026"
+created_at: 2026-10-30
+updated_at: 2027-01-01
 ---
 
 [View](https://bynlin.github.io/odin-landing-page){: .btn .light}

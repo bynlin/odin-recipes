@@ -1,7 +1,7 @@
 ---
 title: "Kramdown Cheatsheet"
 description: "Markdown and Kramdown shortcuts for styling text in Jekyll"
-date_label: "1 January 2027"
+created_at: 2027-01-01
 ---
 
 1. **Headings:** Start a line with `###` for `<h3>` (or `##` for `<h2>`).

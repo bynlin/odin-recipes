@@ -1,6 +1,6 @@
 ---
 title: "How to use clamps"
-date_label: "Don't forget to find out about this!"
+created_at: 2026-10-30
 ---
 
 1. Fluid type
